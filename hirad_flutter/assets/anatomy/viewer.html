@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Hirad 3D Anatomy Engine</title>
+    <style>
+      html,
+      body,
+      #viewer-root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #131c31 0%, #090e1a 78%);
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+      canvas {
+        outline: none;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewer-root"></div>
+    <script src="./viewer_bundle.js"></script>
+  </body>
+</html>

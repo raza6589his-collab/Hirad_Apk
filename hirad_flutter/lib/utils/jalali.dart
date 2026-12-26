@@ -187,6 +187,7 @@ class JalaliUtils {
       if (today.month < bm || (today.month == bm && today.day < bd)) {
         age--;
       }
+      if (age < 0) return '';
       return '${ValidationUtils.toPersianDigits(age)} سال';
     } catch (_) {
       return '';
@@ -223,5 +224,49 @@ class JalaliUtils {
     } catch (_) {
       return '';
     }
+  }
+
+  /// Parses YYYY/MM/DD string into JalaliDate
+  static JalaliDate? parseJalali(String? dateStr) {
+    if (dateStr == null || dateStr.trim().isEmpty) return null;
+    try {
+      final clean = ValidationUtils.toEnglishDigits(dateStr);
+      final parts = clean.split(RegExp(r'[\/\-]')).map(int.parse).toList();
+      if (parts.length != 3) return null;
+      return JalaliDate(year: parts[0], month: parts[1], day: parts[2]);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Converts Jalali date string to Gregorian DateTime
+  static DateTime? jalaliStringToGregorian(String? dateStr) {
+    final parsed = parseJalali(dateStr);
+    if (parsed == null) return null;
+    return jalaliToGregorian(parsed.year, parsed.month, parsed.day);
+  }
+
+  /// Adds a number of days to a Jalali date string and returns formatted Jalali date (YYYY/MM/DD)
+  static String addDaysToJalali(String? dateStr, int days) {
+    if (dateStr == null || dateStr.trim().isEmpty) return '';
+    final dt = jalaliStringToGregorian(dateStr);
+    if (dt == null) return dateStr;
+    final target = DateTime.utc(dt.year, dt.month, dt.day + days);
+    final j = gregorianToJalali(target.year, target.month, target.day);
+    return j.formatted;
+  }
+
+  /// Calculates calendar days remaining until target Jalali date:
+  /// > 0: Days in future
+  /// = 0: Today
+  /// < 0: Days in past (expired)
+  static int? daysUntilJalali(String? targetDateStr) {
+    if (targetDateStr == null || targetDateStr.trim().isEmpty) return null;
+    final target = jalaliStringToGregorian(targetDateStr);
+    if (target == null) return null;
+    final now = DateTime.now();
+    final todayUtc = DateTime.utc(now.year, now.month, now.day);
+    final targetUtc = DateTime.utc(target.year, target.month, target.day);
+    return targetUtc.difference(todayUtc).inDays;
   }
 }

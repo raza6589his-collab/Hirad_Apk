@@ -111,6 +111,73 @@ class ValidationUtils {
     return const ValidationResult(isValid: true);
   }
 
+  /// Official Persian Alphabet sequence for accurate Persian sorting.
+  static const String persianAlphabetOrder = 'آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی';
+
+  /// Accurately compares two Persian strings based on true Iranian alphabetical order.
+  /// Correctly places 'پ', 'چ', 'ژ', 'گ' in their rightful places instead of UTF-16 tail.
+  static int persianCompare(String a, String b) {
+    final cleanA = toEnglishDigits(a).trim().toLowerCase();
+    final cleanB = toEnglishDigits(b).trim().toLowerCase();
+    final minLen = cleanA.length < cleanB.length ? cleanA.length : cleanB.length;
+
+    for (var i = 0; i < minLen; i++) {
+      final charA = cleanA[i];
+      final charB = cleanB[i];
+      if (charA == charB) continue;
+
+      final idxA = persianAlphabetOrder.indexOf(charA);
+      final idxB = persianAlphabetOrder.indexOf(charB);
+
+      if (idxA != -1 && idxB != -1) return idxA.compareTo(idxB);
+      if (idxA != -1) return -1;
+      if (idxB != -1) return 1;
+      return charA.compareTo(charB);
+    }
+    return cleanA.length.compareTo(cleanB.length);
+  }
+
+  /// Validates Jalali date string in YYYY/MM/DD format.
+  static ValidationResult validateJalaliDate(String? dateStr) {
+    if (dateStr == null || dateStr.trim().isEmpty) {
+      return const ValidationResult(isValid: false, error: 'تاریخ الزامی است');
+    }
+    final clean = toEnglishDigits(dateStr.trim());
+    final parts = clean.split(RegExp(r'[\/\-]'));
+    if (parts.length != 3) {
+      return const ValidationResult(isValid: false, error: 'فرمت تاریخ باید سال/ماه/روز باشد');
+    }
+    final y = int.tryParse(parts[0]);
+    final m = int.tryParse(parts[1]);
+    final d = int.tryParse(parts[2]);
+    if (y == null || m == null || d == null) {
+      return const ValidationResult(isValid: false, error: 'ارقام تاریخ نامعتبر است');
+    }
+    if (y < 1300 || y > 1450) {
+      return const ValidationResult(isValid: false, error: 'سال باید بین ۱۳۰۰ تا ۱۴۵۰ باشد');
+    }
+    if (m < 1 || m > 12) {
+      return const ValidationResult(isValid: false, error: 'ماه باید بین ۱ تا ۱۲ باشد');
+    }
+    if (d < 1 || d > 31) {
+      return const ValidationResult(isValid: false, error: 'روز باید بین ۱ تا ۳۱ باشد');
+    }
+    if (m > 6 && d > 30) {
+      return const ValidationResult(isValid: false, error: 'ماه‌های نیمه دوم سال حداکثر ۳۰ روز هستند');
+    }
+    return const ValidationResult(isValid: true);
+  }
+
+  /// Cleans mobile phone number to ASCII digits without leading zero for WhatsApp link.
+  static String cleanMobileForWhatsApp(String? mobile) {
+    if (mobile == null) return '';
+    var clean = toEnglishDigits(mobile).replaceAll(RegExp(r'\D'), '');
+    if (clean.startsWith('0')) {
+      clean = clean.substring(1);
+    }
+    return clean;
+  }
+
   /// Formats currency with thousand separators and optional Toman suffix.
   /// e.g. 1500000 -> "۱,۵۰۰,۰۰۰ تومان"
   static String formatCurrencyToman(num? amount, {bool includeUnit = true}) {

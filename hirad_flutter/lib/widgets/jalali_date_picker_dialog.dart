@@ -62,6 +62,7 @@ class _JalaliDatePickerDialogState extends State<JalaliDatePickerDialog> {
   }
 
   void _onPrevMonth() {
+    if (_selectedYear <= widget.minYear && _selectedMonth <= 1) return;
     setState(() {
       if (_selectedMonth == 1) {
         _selectedYear--;
@@ -74,6 +75,7 @@ class _JalaliDatePickerDialogState extends State<JalaliDatePickerDialog> {
   }
 
   void _onNextMonth() {
+    if (_selectedYear >= widget.maxYear && _selectedMonth >= 12) return;
     setState(() {
       if (_selectedMonth == 12) {
         _selectedYear++;
@@ -165,8 +167,8 @@ class _JalaliDatePickerDialogState extends State<JalaliDatePickerDialog> {
                   if (!_showYearPicker)
                     IconButton(
                       icon: const Icon(Icons.chevron_right),
-                      onPressed: _onNextMonth,
-                      tooltip: 'ماه بعد',
+                      onPressed: (_selectedYear > widget.minYear || _selectedMonth > 1) ? _onPrevMonth : null,
+                      tooltip: 'ماه قبل',
                     )
                   else
                     const SizedBox(width: 40),
@@ -218,8 +220,8 @@ class _JalaliDatePickerDialogState extends State<JalaliDatePickerDialog> {
                   if (!_showYearPicker)
                     IconButton(
                       icon: const Icon(Icons.chevron_left),
-                      onPressed: _onPrevMonth,
-                      tooltip: 'ماه قبل',
+                      onPressed: (_selectedYear < widget.maxYear || _selectedMonth < 12) ? _onNextMonth : null,
+                      tooltip: 'ماه بعد',
                     )
                   else
                     const SizedBox(width: 40),

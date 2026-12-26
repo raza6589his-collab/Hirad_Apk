@@ -1,0 +1,16 @@
+HIRAD 3D ANATOMY ASSET ATTRIBUTIONS
+===================================
+
+1. Male Muscular, Skeletal & Ligament Meshes:
+   - BodyParts3D, © The Database Center for Life Science (CC BY 4.0 / CC BY-SA 2.1 JP)
+     https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+   - Z-Anatomy – The libre 3D atlas of anatomy (CC BY-SA 4.0)
+     by Gauthier Kervyn & Marcin Zielinski
+     https://github.com/Z-Anatomy/Models-of-human-anatomy
+   - Adapted for WebGL/GLB via Anatomy Digital (CC BY-SA 4.0)
+     https://github.com/MJunJunJun/anatomy-digital-models
+   All modified/compiled meshes derived from Z-Anatomy remain licensed under CC BY-SA 4.0.
+
+2. Female Base Contour Reference Mesh:
+   - Mint.gg Muscular Female Base Mesh (CC0 1.0 Public Domain)
+     Used strictly as a surface proportion contour reference.

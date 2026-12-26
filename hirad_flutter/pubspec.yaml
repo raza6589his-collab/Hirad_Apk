@@ -1,7 +1,7 @@
 name: hirad_flutter
 description: "Hirad Fitness Club Athlete Management Native Flutter App"
 publish_to: 'none'
-version: 1.4.0+5
+version: 1.5.0+6
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -17,6 +17,7 @@ dependencies:
   confetti: ^0.7.0
   url_launcher: ^6.3.0
   uuid: ^4.4.0
+  flutter_inappwebview: ^6.1.5
 
 dev_dependencies:
   flutter_test:
@@ -28,3 +29,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon/
+    - assets/anatomy/

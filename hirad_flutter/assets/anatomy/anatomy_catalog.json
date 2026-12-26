@@ -1,0 +1,3670 @@
+{
+  "schemaVersion": "2.0.0",
+  "poseStatus": {
+    "male": {
+      "currentPose": "anatomical_position",
+      "tPoseReady": false,
+      "tPosePreferred": true,
+      "noteFa": "مدل علمی مردانه بر پایه پوزیشن آناتومیک استاندارد BodyParts3D / Z-Anatomy تنظیم شده است و معماری لودر برای جایگزینی آینده با ریگ T-Pose آماده است."
+    },
+    "female": {
+      "currentPose": "t_pose",
+      "dissectedMusclesAvailable": false,
+      "noteFa": "مدل زنانه فعلی یک کانتور پایه سطحی (CC0) است و فاقد لایه‌های تفکیک‌شده عضلانی تشریح‌شده است؛ اطلاعات ارزیابی شما در فهرست آناتومیک بدون تغییر ذخیره و نگهداری می‌شوند."
+    }
+  },
+  "models": {
+    "male": {
+      "skeletonUrl": "male_skeleton.glb",
+      "lods": {
+        "high": "male_muscles_high.glb",
+        "balanced": "male_muscles_balanced.glb",
+        "lite": "male_muscles_lite.glb"
+      },
+      "heightMeters": 1.6539
+    },
+    "female": {
+      "contourUrl": "female_contour_cc0.glb",
+      "heightMeters": 1.63
+    }
+  },
+  "licenses": [
+    {
+      "name": "BodyParts3D & Z-Anatomy",
+      "license": "CC BY-SA 4.0 / CC BY-SA 2.1 JP / CC BY 4.0",
+      "attribution": "BodyParts3D © The Database Center for Life Science; Z-Anatomy by Gauthier Kervyn & Marcin Zielinski; adapted via Anatomy Digital by Arjun Technology (CC BY-SA 4.0)."
+    },
+    {
+      "name": "Female Athletic Contour Base Mesh",
+      "license": "CC0 1.0 Public Domain",
+      "attribution": "Mint.gg Muscular Female Base Mesh (CC0)."
+    }
+  ],
+  "statuses": [
+    {
+      "id": "weak",
+      "labelFa": "ضعیف / مشکل‌دار",
+      "shortLabelFa": "ضعیف",
+      "hex": "#8B5A2B"
+    },
+    {
+      "id": "injured",
+      "labelFa": "آسیب‌دیده",
+      "shortLabelFa": "آسیب‌دیده",
+      "hex": "#EF4444"
+    },
+    {
+      "id": "strong",
+      "labelFa": "قوی و آماده",
+      "shortLabelFa": "قوی",
+      "hex": "#10B981"
+    },
+    {
+      "id": "needs_volume",
+      "labelFa": "نیاز به حجم",
+      "shortLabelFa": "نیاز به حجم",
+      "hex": "#3B82F6"
+    }
+  ],
+  "layers": [
+    {
+      "id": "A",
+      "nameEn": "Superficial Muscles",
+      "nameFa": "عضلات سطحی"
+    },
+    {
+      "id": "B",
+      "nameEn": "Deep Muscles",
+      "nameFa": "عضلات عمقی"
+    },
+    {
+      "id": "C",
+      "nameEn": "Skeletal & Tendons",
+      "nameFa": "اسکلت، تاندون و رباط"
+    }
+  ],
+  "muscles": [
+    {
+      "id": "sternocleidomastoid_left",
+      "fmaId": "FMA13409",
+      "en": "Sternocleidomastoid (Left)",
+      "fa": "جناغی‌چنبری‌پستانی (گردن) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        0.0363,
+        1.4648,
+        0.0147
+      ]
+    },
+    {
+      "id": "sternocleidomastoid_right",
+      "fmaId": "FMA13408",
+      "en": "Sternocleidomastoid (Right)",
+      "fa": "جناغی‌چنبری‌پستانی (گردن) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        -0.0363,
+        1.4648,
+        0.0147
+      ]
+    },
+    {
+      "id": "splenius_capitis_left",
+      "fmaId": "FMA22729",
+      "en": "Splenius capitis (Left)",
+      "fa": "نواری سر (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        0.0193,
+        1.4292,
+        -0.0683
+      ]
+    },
+    {
+      "id": "splenius_capitis_right",
+      "fmaId": "FMA22728",
+      "en": "Splenius capitis (Right)",
+      "fa": "نواری سر (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        -0.0193,
+        1.4292,
+        -0.0683
+      ]
+    },
+    {
+      "id": "scalenus_left",
+      "fmaId": "FMA13393",
+      "en": "Scalene group (anterior/medius/posterior) (Left)",
+      "fa": "نردبانی گردن (قدامی/میانی/خلفی) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        0.0378,
+        1.4496,
+        -0.0118
+      ]
+    },
+    {
+      "id": "scalenus_right",
+      "fmaId": "FMA13392",
+      "en": "Scalene group (anterior/medius/posterior) (Right)",
+      "fa": "نردبانی گردن (قدامی/میانی/خلفی) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        -0.0378,
+        1.4496,
+        -0.0118
+      ]
+    },
+    {
+      "id": "masseter_temporalis_left",
+      "fmaId": "",
+      "en": "Masseter & Temporalis (Left)",
+      "fa": "ماضغه و گیجگاهی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0586,
+        1.5938,
+        0.0189
+      ]
+    },
+    {
+      "id": "masseter_temporalis_right",
+      "fmaId": "",
+      "en": "Masseter & Temporalis (Right)",
+      "fa": "ماضغه و گیجگاهی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0586,
+        1.5938,
+        0.0189
+      ]
+    },
+    {
+      "id": "infrahyoid_left",
+      "fmaId": "FMA13347",
+      "en": "Infrahyoid group (Left)",
+      "fa": "زیرلامی گردن (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        0.035,
+        1.43,
+        0.0084
+      ]
+    },
+    {
+      "id": "infrahyoid_right",
+      "fmaId": "FMA13346",
+      "en": "Infrahyoid group (Right)",
+      "fa": "زیرلامی گردن (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "head_neck",
+      "regionFa": "سر و گردن",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        -0.035,
+        1.43,
+        0.0084
+      ]
+    },
+    {
+      "id": "pectoralis_major_clavicular_left",
+      "fmaId": "FMA34691",
+      "en": "Pectoralis major — clavicular part (Left)",
+      "fa": "سینه‌ای بزرگ — بخش بالایی (ترقوه‌ای) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_left"
+      ],
+      "center": [
+        0.1193,
+        1.3632,
+        0.0194
+      ]
+    },
+    {
+      "id": "pectoralis_major_clavicular_right",
+      "fmaId": "FMA34690",
+      "en": "Pectoralis major — clavicular part (Right)",
+      "fa": "سینه‌ای بزرگ — بخش بالایی (ترقوه‌ای) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_right"
+      ],
+      "center": [
+        -0.1193,
+        1.3632,
+        0.0194
+      ]
+    },
+    {
+      "id": "pectoralis_major_sternocostal_left",
+      "fmaId": "FMA79980",
+      "en": "Pectoralis major — sternocostal part (Left)",
+      "fa": "سینه‌ای بزرگ — بخش میانی (جناغی‌دنده‌ای) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_left"
+      ],
+      "center": [
+        0.0923,
+        1.3016,
+        0.0691
+      ]
+    },
+    {
+      "id": "pectoralis_major_sternocostal_right",
+      "fmaId": "FMA79979",
+      "en": "Pectoralis major — sternocostal part (Right)",
+      "fa": "سینه‌ای بزرگ — بخش میانی (جناغی‌دنده‌ای) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_right"
+      ],
+      "center": [
+        -0.0923,
+        1.3016,
+        0.0691
+      ]
+    },
+    {
+      "id": "pectoralis_major_abdominal_left",
+      "fmaId": "FMA45875",
+      "en": "Pectoralis major — abdominal part (Left)",
+      "fa": "سینه‌ای بزرگ — بخش پایینی (شکمی) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_left"
+      ],
+      "center": [
+        0.1106,
+        1.2341,
+        0.0741
+      ]
+    },
+    {
+      "id": "pectoralis_major_abdominal_right",
+      "fmaId": "FMA45874",
+      "en": "Pectoralis major — abdominal part (Right)",
+      "fa": "سینه‌ای بزرگ — بخش پایینی (شکمی) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_right"
+      ],
+      "center": [
+        -0.1106,
+        1.2341,
+        0.0741
+      ]
+    },
+    {
+      "id": "pectoralis_minor_left",
+      "fmaId": "FMA13376",
+      "en": "Pectoralis minor (Left)",
+      "fa": "سینه‌ای کوچک (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_left"
+      ],
+      "center": [
+        0.1101,
+        1.3256,
+        0.0376
+      ]
+    },
+    {
+      "id": "pectoralis_minor_right",
+      "fmaId": "FMA13375",
+      "en": "Pectoralis minor (Right)",
+      "fa": "سینه‌ای کوچک (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_right"
+      ],
+      "center": [
+        -0.1101,
+        1.3256,
+        0.0376
+      ]
+    },
+    {
+      "id": "subclavius_left",
+      "fmaId": "FMA13411",
+      "en": "Subclavius (Left)",
+      "fa": "زیرترقوه‌ای (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_left"
+      ],
+      "center": [
+        0.059,
+        1.3878,
+        0.0284
+      ]
+    },
+    {
+      "id": "subclavius_right",
+      "fmaId": "FMA13412",
+      "en": "Subclavius (Right)",
+      "fa": "زیرترقوه‌ای (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_right"
+      ],
+      "center": [
+        -0.059,
+        1.3878,
+        0.0284
+      ]
+    },
+    {
+      "id": "serratus_anterior_left",
+      "fmaId": "FMA13399",
+      "en": "Serratus anterior (Left)",
+      "fa": "دندانه‌ای قدامی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_left",
+        "obliques_left"
+      ],
+      "center": [
+        0.1158,
+        1.2936,
+        -0.0331
+      ]
+    },
+    {
+      "id": "serratus_anterior_right",
+      "fmaId": "FMA13398",
+      "en": "Serratus anterior (Right)",
+      "fa": "دندانه‌ای قدامی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [
+        "chest_right",
+        "obliques_right"
+      ],
+      "center": [
+        -0.1158,
+        1.2936,
+        -0.0331
+      ]
+    },
+    {
+      "id": "intercostals_left",
+      "fmaId": "FMA9756",
+      "en": "Intercostal muscles (external & internal) (Left)",
+      "fa": "عضلات بین‌دنده‌ای (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0992,
+        1.2423,
+        -0.0107
+      ]
+    },
+    {
+      "id": "intercostals_right",
+      "fmaId": "FMA9756",
+      "en": "Intercostal muscles (external & internal) (Right)",
+      "fa": "عضلات بین‌دنده‌ای (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "chest",
+      "regionFa": "سینه",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0992,
+        1.2423,
+        -0.0107
+      ]
+    },
+    {
+      "id": "deltoid_anterior_left",
+      "fmaId": "FMA34681",
+      "en": "Deltoid — anterior (clavicular) part (Left)",
+      "fa": "دلتوئید قدامی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_left"
+      ],
+      "center": [
+        0.1614,
+        1.3672,
+        -0.0039
+      ]
+    },
+    {
+      "id": "deltoid_anterior_right",
+      "fmaId": "FMA34680",
+      "en": "Deltoid — anterior (clavicular) part (Right)",
+      "fa": "دلتوئید قدامی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_right"
+      ],
+      "center": [
+        -0.1614,
+        1.3672,
+        -0.0039
+      ]
+    },
+    {
+      "id": "deltoid_lateral_left",
+      "fmaId": "FMA34683",
+      "en": "Deltoid — lateral (acromial) part (Left)",
+      "fa": "دلتوئید میانی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_left"
+      ],
+      "center": [
+        0.2046,
+        1.3535,
+        -0.0299
+      ]
+    },
+    {
+      "id": "deltoid_lateral_right",
+      "fmaId": "FMA34682",
+      "en": "Deltoid — lateral (acromial) part (Right)",
+      "fa": "دلتوئید میانی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_right"
+      ],
+      "center": [
+        -0.2046,
+        1.3535,
+        -0.0299
+      ]
+    },
+    {
+      "id": "deltoid_posterior_left",
+      "fmaId": "FMA34685",
+      "en": "Deltoid — posterior (spinal) part (Left)",
+      "fa": "دلتوئید خلفی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_left"
+      ],
+      "center": [
+        0.1812,
+        1.3354,
+        -0.0677
+      ]
+    },
+    {
+      "id": "deltoid_posterior_right",
+      "fmaId": "FMA34684",
+      "en": "Deltoid — posterior (spinal) part (Right)",
+      "fa": "دلتوئید خلفی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_right"
+      ],
+      "center": [
+        -0.1812,
+        1.3354,
+        -0.0677
+      ]
+    },
+    {
+      "id": "supraspinatus_left",
+      "fmaId": "FMA32545",
+      "en": "Supraspinatus (Left)",
+      "fa": "فوق‌خاری (روتاتور کاف) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_left"
+      ],
+      "center": [
+        0.1493,
+        1.3906,
+        -0.0446
+      ]
+    },
+    {
+      "id": "supraspinatus_right",
+      "fmaId": "FMA32544",
+      "en": "Supraspinatus (Right)",
+      "fa": "فوق‌خاری (روتاتور کاف) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_right"
+      ],
+      "center": [
+        -0.1493,
+        1.3906,
+        -0.0446
+      ]
+    },
+    {
+      "id": "infraspinatus_left",
+      "fmaId": "FMA32548",
+      "en": "Infraspinatus (Left)",
+      "fa": "تحت‌خاری (روتاتور کاف) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_left"
+      ],
+      "center": [
+        0.1309,
+        1.3511,
+        -0.0791
+      ]
+    },
+    {
+      "id": "infraspinatus_right",
+      "fmaId": "FMA32547",
+      "en": "Infraspinatus (Right)",
+      "fa": "تحت‌خاری (روتاتور کاف) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_right"
+      ],
+      "center": [
+        -0.1309,
+        1.3511,
+        -0.0791
+      ]
+    },
+    {
+      "id": "teres_minor_left",
+      "fmaId": "FMA32554",
+      "en": "Teres minor (Left)",
+      "fa": "گرد کوچک (روتاتور کاف) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_left"
+      ],
+      "center": [
+        0.1527,
+        1.3398,
+        -0.0634
+      ]
+    },
+    {
+      "id": "teres_minor_right",
+      "fmaId": "FMA32553",
+      "en": "Teres minor (Right)",
+      "fa": "گرد کوچک (روتاتور کاف) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_right"
+      ],
+      "center": [
+        -0.1527,
+        1.3398,
+        -0.0634
+      ]
+    },
+    {
+      "id": "subscapularis_left",
+      "fmaId": "FMA13415",
+      "en": "Subscapularis (Left)",
+      "fa": "تحت‌کتفی (روتاتور کاف) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_left"
+      ],
+      "center": [
+        0.1187,
+        1.3526,
+        -0.0495
+      ]
+    },
+    {
+      "id": "subscapularis_right",
+      "fmaId": "FMA13414",
+      "en": "Subscapularis (Right)",
+      "fa": "تحت‌کتفی (روتاتور کاف) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "shoulders",
+      "regionFa": "شانه",
+      "selectable": true,
+      "legacyIds": [
+        "shoulder_right"
+      ],
+      "center": [
+        -0.1187,
+        1.3526,
+        -0.0495
+      ]
+    },
+    {
+      "id": "teres_major_left",
+      "fmaId": "FMA32552",
+      "en": "Teres major (Left)",
+      "fa": "گرد بزرگ (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        0.1461,
+        1.2932,
+        -0.057
+      ]
+    },
+    {
+      "id": "teres_major_right",
+      "fmaId": "FMA32551",
+      "en": "Teres major (Right)",
+      "fa": "گرد بزرگ (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        -0.1461,
+        1.2932,
+        -0.057
+      ]
+    },
+    {
+      "id": "trapezius_upper_left",
+      "fmaId": "FMA33587",
+      "en": "Trapezius — descending (upper) part (Left)",
+      "fa": "ذوزنقه‌ای فوقانی (کول) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        0.0379,
+        1.3042,
+        -0.1048
+      ]
+    },
+    {
+      "id": "trapezius_upper_right",
+      "fmaId": "FMA33586",
+      "en": "Trapezius — descending (upper) part (Right)",
+      "fa": "ذوزنقه‌ای فوقانی (کول) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        -0.0379,
+        1.3042,
+        -0.1048
+      ]
+    },
+    {
+      "id": "trapezius_middle_left",
+      "fmaId": "FMA33585",
+      "en": "Trapezius — transverse (middle) part (Left)",
+      "fa": "ذوزنقه‌ای میانی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        0.05,
+        1.406,
+        -0.0871
+      ]
+    },
+    {
+      "id": "trapezius_middle_right",
+      "fmaId": "FMA33584",
+      "en": "Trapezius — transverse (middle) part (Right)",
+      "fa": "ذوزنقه‌ای میانی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        -0.05,
+        1.406,
+        -0.0871
+      ]
+    },
+    {
+      "id": "trapezius_lower_left",
+      "fmaId": "FMA33583",
+      "en": "Trapezius — ascending (lower) part (Left)",
+      "fa": "ذوزنقه‌ای تحتانی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        0.0359,
+        1.4689,
+        -0.0567
+      ]
+    },
+    {
+      "id": "trapezius_lower_right",
+      "fmaId": "FMA33581",
+      "en": "Trapezius — ascending (lower) part (Right)",
+      "fa": "ذوزنقه‌ای تحتانی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        -0.0359,
+        1.4689,
+        -0.0567
+      ]
+    },
+    {
+      "id": "latissimus_dorsi_left",
+      "fmaId": "",
+      "en": "Latissimus dorsi (Left)",
+      "fa": "پشتی بزرگ (لت) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        0.0765,
+        1.1497,
+        -0.074
+      ]
+    },
+    {
+      "id": "latissimus_dorsi_right",
+      "fmaId": "",
+      "en": "Latissimus dorsi (Right)",
+      "fa": "پشتی بزرگ (لت) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        -0.0765,
+        1.1497,
+        -0.074
+      ]
+    },
+    {
+      "id": "rhomboid_major_left",
+      "fmaId": "FMA13382",
+      "en": "Rhomboid major (Left)",
+      "fa": "متوازی‌الاضلاع بزرگ (رومبوئید) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        0.0281,
+        1.3556,
+        -0.0996
+      ]
+    },
+    {
+      "id": "rhomboid_major_right",
+      "fmaId": "FMA13381",
+      "en": "Rhomboid major (Right)",
+      "fa": "متوازی‌الاضلاع بزرگ (رومبوئید) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        -0.0281,
+        1.3556,
+        -0.0996
+      ]
+    },
+    {
+      "id": "rhomboid_minor_left",
+      "fmaId": "FMA13384",
+      "en": "Rhomboid minor (Left)",
+      "fa": "متوازی‌الاضلاع کوچک (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        0.027,
+        1.4073,
+        -0.0885
+      ]
+    },
+    {
+      "id": "rhomboid_minor_right",
+      "fmaId": "FMA13383",
+      "en": "Rhomboid minor (Right)",
+      "fa": "متوازی‌الاضلاع کوچک (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        -0.027,
+        1.4073,
+        -0.0885
+      ]
+    },
+    {
+      "id": "levator_scapulae_left",
+      "fmaId": "FMA32541",
+      "en": "Levator scapulae (Left)",
+      "fa": "بالابرنده کتف (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        0.0502,
+        1.445,
+        -0.0491
+      ]
+    },
+    {
+      "id": "levator_scapulae_right",
+      "fmaId": "FMA32540",
+      "en": "Levator scapulae (Right)",
+      "fa": "بالابرنده کتف (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "neck_traps"
+      ],
+      "center": [
+        -0.0502,
+        1.445,
+        -0.0491
+      ]
+    },
+    {
+      "id": "serratus_posterior_left",
+      "fmaId": "FMA13404",
+      "en": "Serratus posterior (superior & inferior) (Left)",
+      "fa": "دندانه‌ای خلفی (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        0.0459,
+        1.2077,
+        -0.076
+      ]
+    },
+    {
+      "id": "serratus_posterior_right",
+      "fmaId": "FMA13403",
+      "en": "Serratus posterior (superior & inferior) (Right)",
+      "fa": "دندانه‌ای خلفی (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "upper_back_lats"
+      ],
+      "center": [
+        -0.0459,
+        1.2077,
+        -0.076
+      ]
+    },
+    {
+      "id": "iliocostalis_left",
+      "fmaId": "FMA22741",
+      "en": "Erector spinae — iliocostalis (Left)",
+      "fa": "راست‌کننده ستون مهره‌ها (ایلیوکوستالیس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        0.0606,
+        1.1393,
+        -0.0778
+      ]
+    },
+    {
+      "id": "iliocostalis_right",
+      "fmaId": "FMA22740",
+      "en": "Erector spinae — iliocostalis (Right)",
+      "fa": "راست‌کننده ستون مهره‌ها (ایلیوکوستالیس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        -0.0606,
+        1.1393,
+        -0.0778
+      ]
+    },
+    {
+      "id": "longissimus_left",
+      "fmaId": "FMA22753",
+      "en": "Erector spinae — longissimus (Left)",
+      "fa": "راست‌کننده ستون مهره‌ها (لانگیسیموس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        0.0333,
+        1.2536,
+        -0.0658
+      ]
+    },
+    {
+      "id": "longissimus_right",
+      "fmaId": "FMA22751",
+      "en": "Erector spinae — longissimus (Right)",
+      "fa": "راست‌کننده ستون مهره‌ها (لانگیسیموس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        -0.0333,
+        1.2536,
+        -0.0658
+      ]
+    },
+    {
+      "id": "spinalis_left",
+      "fmaId": "FMA22780",
+      "en": "Erector spinae — spinalis & semispinalis (Left)",
+      "fa": "راست‌کننده ستون مهره‌ها (اسپاینالیس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        0.0136,
+        1.3329,
+        -0.0758
+      ]
+    },
+    {
+      "id": "spinalis_right",
+      "fmaId": "FMA22779",
+      "en": "Erector spinae — spinalis & semispinalis (Right)",
+      "fa": "راست‌کننده ستون مهره‌ها (اسپاینالیس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        -0.0136,
+        1.3329,
+        -0.0758
+      ]
+    },
+    {
+      "id": "multifidus_left",
+      "fmaId": "",
+      "en": "Multifidus (lumbar & thoracic) (Left)",
+      "fa": "چندسر ستون مهره‌ها (مولتی‌فیدوس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        0.0149,
+        1.2693,
+        -0.073
+      ]
+    },
+    {
+      "id": "multifidus_right",
+      "fmaId": "",
+      "en": "Multifidus (lumbar & thoracic) (Right)",
+      "fa": "چندسر ستون مهره‌ها (مولتی‌فیدوس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        -0.0149,
+        1.2693,
+        -0.073
+      ]
+    },
+    {
+      "id": "quadratus_lumborum_left",
+      "fmaId": "",
+      "en": "Quadratus lumborum (Left)",
+      "fa": "مربع کمری (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        0.0401,
+        1.0439,
+        -0.0535
+      ]
+    },
+    {
+      "id": "quadratus_lumborum_right",
+      "fmaId": "",
+      "en": "Quadratus lumborum (Right)",
+      "fa": "مربع کمری (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "back",
+      "regionFa": "پشت",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        -0.0401,
+        1.0439,
+        -0.0535
+      ]
+    },
+    {
+      "id": "biceps_brachii_long_left",
+      "fmaId": "FMA37687",
+      "en": "Biceps brachii — long head (Left)",
+      "fa": "دوسربازویی — سر بلند (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_left"
+      ],
+      "center": [
+        0.2048,
+        1.2211,
+        -0.0133
+      ]
+    },
+    {
+      "id": "biceps_brachii_long_right",
+      "fmaId": "FMA37686",
+      "en": "Biceps brachii — long head (Right)",
+      "fa": "دوسربازویی — سر بلند (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_right"
+      ],
+      "center": [
+        -0.2048,
+        1.2211,
+        -0.0133
+      ]
+    },
+    {
+      "id": "biceps_brachii_short_left",
+      "fmaId": "FMA37685",
+      "en": "Biceps brachii — short head (Left)",
+      "fa": "دوسربازویی — سر کوتاه (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_left"
+      ],
+      "center": [
+        0.1852,
+        1.2407,
+        -0.0109
+      ]
+    },
+    {
+      "id": "biceps_brachii_short_right",
+      "fmaId": "FMA37684",
+      "en": "Biceps brachii — short head (Right)",
+      "fa": "دوسربازویی — سر کوتاه (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_right"
+      ],
+      "center": [
+        -0.1852,
+        1.2407,
+        -0.0109
+      ]
+    },
+    {
+      "id": "brachialis_left",
+      "fmaId": "FMA37669",
+      "en": "Brachialis (Left)",
+      "fa": "بازویی قدامی (براکیالیس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_left"
+      ],
+      "center": [
+        0.2154,
+        1.1542,
+        -0.026
+      ]
+    },
+    {
+      "id": "brachialis_right",
+      "fmaId": "FMA37668",
+      "en": "Brachialis (Right)",
+      "fa": "بازویی قدامی (براکیالیس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_right"
+      ],
+      "center": [
+        -0.2154,
+        1.1542,
+        -0.026
+      ]
+    },
+    {
+      "id": "coracobrachialis_left",
+      "fmaId": "FMA37666",
+      "en": "Coracobrachialis (Left)",
+      "fa": "غرابی‌بازویی (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_left"
+      ],
+      "center": [
+        0.1655,
+        1.3072,
+        -0.0193
+      ]
+    },
+    {
+      "id": "coracobrachialis_right",
+      "fmaId": "FMA37665",
+      "en": "Coracobrachialis (Right)",
+      "fa": "غرابی‌بازویی (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "biceps_right"
+      ],
+      "center": [
+        -0.1655,
+        1.3072,
+        -0.0193
+      ]
+    },
+    {
+      "id": "triceps_brachii_long_left",
+      "fmaId": "FMA37700",
+      "en": "Triceps brachii — long head (Left)",
+      "fa": "سه‌سربازویی — سر بلند (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_left"
+      ],
+      "center": [
+        0.1812,
+        1.2288,
+        -0.0603
+      ]
+    },
+    {
+      "id": "triceps_brachii_long_right",
+      "fmaId": "FMA37699",
+      "en": "Triceps brachii — long head (Right)",
+      "fa": "سه‌سربازویی — سر بلند (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_right"
+      ],
+      "center": [
+        -0.1812,
+        1.2288,
+        -0.0603
+      ]
+    },
+    {
+      "id": "triceps_brachii_lateral_left",
+      "fmaId": "FMA37698",
+      "en": "Triceps brachii — lateral head (Left)",
+      "fa": "سه‌سربازویی — سر جانبی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_left"
+      ],
+      "center": [
+        0.2109,
+        1.2197,
+        -0.0592
+      ]
+    },
+    {
+      "id": "triceps_brachii_lateral_right",
+      "fmaId": "FMA37697",
+      "en": "Triceps brachii — lateral head (Right)",
+      "fa": "سه‌سربازویی — سر جانبی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_right"
+      ],
+      "center": [
+        -0.2109,
+        1.2197,
+        -0.0592
+      ]
+    },
+    {
+      "id": "triceps_brachii_medial_left",
+      "fmaId": "FMA37696",
+      "en": "Triceps brachii — medial head (Left)",
+      "fa": "سه‌سربازویی — سر میانی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_left"
+      ],
+      "center": [
+        0.1965,
+        1.1617,
+        -0.0474
+      ]
+    },
+    {
+      "id": "triceps_brachii_medial_right",
+      "fmaId": "FMA37695",
+      "en": "Triceps brachii — medial head (Right)",
+      "fa": "سه‌سربازویی — سر میانی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_right"
+      ],
+      "center": [
+        -0.1965,
+        1.1617,
+        -0.0474
+      ]
+    },
+    {
+      "id": "anconeus_left",
+      "fmaId": "FMA37706",
+      "en": "Anconeus (Left)",
+      "fa": "آرنجی (آنکونئوس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_left"
+      ],
+      "center": [
+        0.2262,
+        1.0646,
+        -0.0531
+      ]
+    },
+    {
+      "id": "anconeus_right",
+      "fmaId": "FMA37705",
+      "en": "Anconeus (Right)",
+      "fa": "آرنجی (آنکونئوس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "arms",
+      "regionFa": "بازو",
+      "selectable": true,
+      "legacyIds": [
+        "triceps_right"
+      ],
+      "center": [
+        -0.2262,
+        1.0646,
+        -0.0531
+      ]
+    },
+    {
+      "id": "brachioradialis_left",
+      "fmaId": "FMA38487",
+      "en": "Brachioradialis (Left)",
+      "fa": "بازویی‌زند زبرین (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2576,
+        1.0421,
+        -0.0133
+      ]
+    },
+    {
+      "id": "brachioradialis_right",
+      "fmaId": "FMA38486",
+      "en": "Brachioradialis (Right)",
+      "fa": "بازویی‌زند زبرین (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2576,
+        1.0421,
+        -0.0133
+      ]
+    },
+    {
+      "id": "flexor_carpi_radialis_left",
+      "fmaId": "FMA38461",
+      "en": "Flexor carpi radialis (Left)",
+      "fa": "خم‌کننده مچ به زند زبرین (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2304,
+        0.9838,
+        0.0081
+      ]
+    },
+    {
+      "id": "flexor_carpi_radialis_right",
+      "fmaId": "FMA38460",
+      "en": "Flexor carpi radialis (Right)",
+      "fa": "خم‌کننده مچ به زند زبرین (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2304,
+        0.9838,
+        0.0081
+      ]
+    },
+    {
+      "id": "flexor_carpi_ulnaris_left",
+      "fmaId": "FMA38618",
+      "en": "Flexor carpi ulnaris (Left)",
+      "fa": "خم‌کننده مچ به زند زیرین (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2123,
+        0.9765,
+        -0.0119
+      ]
+    },
+    {
+      "id": "flexor_carpi_ulnaris_right",
+      "fmaId": "FMA38617",
+      "en": "Flexor carpi ulnaris (Right)",
+      "fa": "خم‌کننده مچ به زند زیرین (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2123,
+        0.9765,
+        -0.0119
+      ]
+    },
+    {
+      "id": "palmaris_longus_left",
+      "fmaId": "FMA38464",
+      "en": "Palmaris longus (Left)",
+      "fa": "کف‌دستی دراز (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2427,
+        0.8892,
+        0.0249
+      ]
+    },
+    {
+      "id": "palmaris_longus_right",
+      "fmaId": "FMA38463",
+      "en": "Palmaris longus (Right)",
+      "fa": "کف‌دستی دراز (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2427,
+        0.8892,
+        0.0249
+      ]
+    },
+    {
+      "id": "pronator_teres_left",
+      "fmaId": "",
+      "en": "Pronator teres (Left)",
+      "fa": "درون‌گرداننده گرد ساعد (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2415,
+        1.0343,
+        -0.0116
+      ]
+    },
+    {
+      "id": "pronator_teres_right",
+      "fmaId": "",
+      "en": "Pronator teres (Right)",
+      "fa": "درون‌گرداننده گرد ساعد (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2415,
+        1.0343,
+        -0.0116
+      ]
+    },
+    {
+      "id": "extensor_carpi_radialis_left",
+      "fmaId": "FMA38496",
+      "en": "Extensor carpi radialis (longus & brevis) (Left)",
+      "fa": "بازکننده مچ به زند زبرین (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2626,
+        1.0017,
+        -0.025
+      ]
+    },
+    {
+      "id": "extensor_carpi_radialis_right",
+      "fmaId": "FMA38495",
+      "en": "Extensor carpi radialis (longus & brevis) (Right)",
+      "fa": "بازکننده مچ به زند زبرین (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2626,
+        1.0017,
+        -0.025
+      ]
+    },
+    {
+      "id": "extensor_digitorum_left",
+      "fmaId": "FMA38502",
+      "en": "Extensor digitorum & carpi ulnaris (Left)",
+      "fa": "بازکننده انگشتان و مچ (خلف ساعد) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2526,
+        0.8993,
+        -0.0066
+      ]
+    },
+    {
+      "id": "extensor_digitorum_right",
+      "fmaId": "FMA38501",
+      "en": "Extensor digitorum & carpi ulnaris (Right)",
+      "fa": "بازکننده انگشتان و مچ (خلف ساعد) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2526,
+        0.8993,
+        -0.0066
+      ]
+    },
+    {
+      "id": "flexor_digitorum_deep_left",
+      "fmaId": "",
+      "en": "Deep forearm flexors (FDS / FDP / FPL) (Left)",
+      "fa": "خم‌کننده‌های عمقی ساعد (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2459,
+        0.9004,
+        0.0163
+      ]
+    },
+    {
+      "id": "flexor_digitorum_deep_right",
+      "fmaId": "",
+      "en": "Deep forearm flexors (FDS / FDP / FPL) (Right)",
+      "fa": "خم‌کننده‌های عمقی ساعد (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2459,
+        0.9004,
+        0.0163
+      ]
+    },
+    {
+      "id": "extensor_forearm_deep_left",
+      "fmaId": "FMA38514",
+      "en": "Supinator & deep forearm extensors (Left)",
+      "fa": "برون‌گرداننده و بازکننده‌های عمقی ساعد (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_left"
+      ],
+      "center": [
+        0.2608,
+        0.9344,
+        -0.0074
+      ]
+    },
+    {
+      "id": "extensor_forearm_deep_right",
+      "fmaId": "FMA38513",
+      "en": "Supinator & deep forearm extensors (Right)",
+      "fa": "برون‌گرداننده و بازکننده‌های عمقی ساعد (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "forearms",
+      "regionFa": "ساعد",
+      "selectable": true,
+      "legacyIds": [
+        "forearm_right"
+      ],
+      "center": [
+        -0.2608,
+        0.9344,
+        -0.0074
+      ]
+    },
+    {
+      "id": "rectus_abdominis_left",
+      "fmaId": "",
+      "en": "Rectus abdominis (Left)",
+      "fa": "راست شکمی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "abs"
+      ],
+      "center": [
+        0.0412,
+        1.0963,
+        0.0974
+      ]
+    },
+    {
+      "id": "rectus_abdominis_right",
+      "fmaId": "",
+      "en": "Rectus abdominis (Right)",
+      "fa": "راست شکمی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "abs"
+      ],
+      "center": [
+        -0.0412,
+        1.0963,
+        0.0974
+      ]
+    },
+    {
+      "id": "external_oblique_left",
+      "fmaId": "FMA13337",
+      "en": "External abdominal oblique (Left)",
+      "fa": "مورب خارجی شکم (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "obliques_left"
+      ],
+      "center": [
+        0.0708,
+        1.0713,
+        0.0738
+      ]
+    },
+    {
+      "id": "external_oblique_right",
+      "fmaId": "FMA13336",
+      "en": "External abdominal oblique (Right)",
+      "fa": "مورب خارجی شکم (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "obliques_right"
+      ],
+      "center": [
+        -0.0708,
+        1.0713,
+        0.0738
+      ]
+    },
+    {
+      "id": "internal_oblique_left",
+      "fmaId": "",
+      "en": "Internal abdominal oblique (Left)",
+      "fa": "مورب داخلی شکم (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "obliques_left"
+      ],
+      "center": [
+        0.0572,
+        1.0392,
+        0.0728
+      ]
+    },
+    {
+      "id": "internal_oblique_right",
+      "fmaId": "",
+      "en": "Internal abdominal oblique (Right)",
+      "fa": "مورب داخلی شکم (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "obliques_right"
+      ],
+      "center": [
+        -0.0572,
+        1.0392,
+        0.0728
+      ]
+    },
+    {
+      "id": "transversus_abdominis_left",
+      "fmaId": "",
+      "en": "Transversus abdominis (Left)",
+      "fa": "عرضی شکم (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "abs"
+      ],
+      "center": [
+        0.0813,
+        1.0603,
+        0.0323
+      ]
+    },
+    {
+      "id": "transversus_abdominis_right",
+      "fmaId": "",
+      "en": "Transversus abdominis (Right)",
+      "fa": "عرضی شکم (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [
+        "abs"
+      ],
+      "center": [
+        -0.0813,
+        1.0603,
+        0.0323
+      ]
+    },
+    {
+      "id": "gluteus_maximus_left",
+      "fmaId": "FMA22329",
+      "en": "Gluteus maximus (Left)",
+      "fa": "سرینی بزرگ (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        0.0771,
+        0.845,
+        -0.0682
+      ]
+    },
+    {
+      "id": "gluteus_maximus_right",
+      "fmaId": "FMA22328",
+      "en": "Gluteus maximus (Right)",
+      "fa": "سرینی بزرگ (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        -0.0771,
+        0.845,
+        -0.0682
+      ]
+    },
+    {
+      "id": "gluteus_medius_left",
+      "fmaId": "FMA22331",
+      "en": "Gluteus medius (Left)",
+      "fa": "سرینی میانی (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        0.1171,
+        0.9063,
+        -0.0316
+      ]
+    },
+    {
+      "id": "gluteus_medius_right",
+      "fmaId": "FMA22330",
+      "en": "Gluteus medius (Right)",
+      "fa": "سرینی میانی (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        -0.1171,
+        0.9063,
+        -0.0316
+      ]
+    },
+    {
+      "id": "gluteus_minimus_left",
+      "fmaId": "FMA22333",
+      "en": "Gluteus minimus (Left)",
+      "fa": "سرینی کوچک (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        0.1194,
+        0.8939,
+        -0.0142
+      ]
+    },
+    {
+      "id": "gluteus_minimus_right",
+      "fmaId": "FMA22332",
+      "en": "Gluteus minimus (Right)",
+      "fa": "سرینی کوچک (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        -0.1194,
+        0.8939,
+        -0.0142
+      ]
+    },
+    {
+      "id": "tensor_fasciae_latae_left",
+      "fmaId": "FMA22426",
+      "en": "Tensor fasciae latae (Left)",
+      "fa": "کشنده نیام پهن (TFL) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "quad_left",
+        "glutes"
+      ],
+      "center": [
+        0.1317,
+        0.8848,
+        0.0294
+      ]
+    },
+    {
+      "id": "tensor_fasciae_latae_right",
+      "fmaId": "FMA22425",
+      "en": "Tensor fasciae latae (Right)",
+      "fa": "کشنده نیام پهن (TFL) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "quad_right",
+        "glutes"
+      ],
+      "center": [
+        -0.1317,
+        0.8848,
+        0.0294
+      ]
+    },
+    {
+      "id": "psoas_major_left",
+      "fmaId": "FMA22343",
+      "en": "Psoas major (Left)",
+      "fa": "سوئز بزرگ (خم‌کننده لگن) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0462,
+        0.9786,
+        -0.0045
+      ]
+    },
+    {
+      "id": "psoas_major_right",
+      "fmaId": "FMA22342",
+      "en": "Psoas major (Right)",
+      "fa": "سوئز بزرگ (خم‌کننده لگن) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0462,
+        0.9786,
+        -0.0045
+      ]
+    },
+    {
+      "id": "iliacus_left",
+      "fmaId": "FMA22323",
+      "en": "Iliacus (Left)",
+      "fa": "خاصره‌ای (ایلیوپوسواس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0858,
+        0.8942,
+        0.0106
+      ]
+    },
+    {
+      "id": "iliacus_right",
+      "fmaId": "FMA22322",
+      "en": "Iliacus (Right)",
+      "fa": "خاصره‌ای (ایلیوپوسواس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0858,
+        0.8942,
+        0.0106
+      ]
+    },
+    {
+      "id": "piriformis_left",
+      "fmaId": "FMA22341",
+      "en": "Piriformis (Left)",
+      "fa": "هرمی (پیریفورمیس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        0.0698,
+        0.8796,
+        -0.0454
+      ]
+    },
+    {
+      "id": "piriformis_right",
+      "fmaId": "FMA22340",
+      "en": "Piriformis (Right)",
+      "fa": "هرمی (پیریفورمیس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [
+        "glutes"
+      ],
+      "center": [
+        -0.0698,
+        0.8796,
+        -0.0454
+      ]
+    },
+    {
+      "id": "deep_hip_rotators_left",
+      "fmaId": "FMA22325",
+      "en": "Deep hip lateral rotators (Left)",
+      "fa": "چرخاننده‌های عمقی لگن (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0656,
+        0.8314,
+        -0.0261
+      ]
+    },
+    {
+      "id": "deep_hip_rotators_right",
+      "fmaId": "FMA22324",
+      "en": "Deep hip lateral rotators (Right)",
+      "fa": "چرخاننده‌های عمقی لگن (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "hips_glutes",
+      "regionFa": "لگن و سرینی",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0656,
+        0.8314,
+        -0.0261
+      ]
+    },
+    {
+      "id": "rectus_femoris_left",
+      "fmaId": "FMA38929",
+      "en": "Rectus femoris (Left)",
+      "fa": "راست رانی (چهارسر) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_left"
+      ],
+      "center": [
+        0.1041,
+        0.6548,
+        0.024
+      ]
+    },
+    {
+      "id": "rectus_femoris_right",
+      "fmaId": "FMA38928",
+      "en": "Rectus femoris (Right)",
+      "fa": "راست رانی (چهارسر) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_right"
+      ],
+      "center": [
+        -0.1041,
+        0.6548,
+        0.024
+      ]
+    },
+    {
+      "id": "vastus_lateralis_left",
+      "fmaId": "FMA38931",
+      "en": "Vastus lateralis (Left)",
+      "fa": "پهن خارجی ران (چهارسر) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_left"
+      ],
+      "center": [
+        0.1244,
+        0.6019,
+        0.003
+      ]
+    },
+    {
+      "id": "vastus_lateralis_right",
+      "fmaId": "FMA38930",
+      "en": "Vastus lateralis (Right)",
+      "fa": "پهن خارجی ران (چهارسر) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_right"
+      ],
+      "center": [
+        -0.1244,
+        0.6019,
+        0.003
+      ]
+    },
+    {
+      "id": "vastus_medialis_left",
+      "fmaId": "FMA38933",
+      "en": "Vastus medialis (Left)",
+      "fa": "پهن داخلی ران (چهارسر) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_left"
+      ],
+      "center": [
+        0.071,
+        0.5793,
+        0.0154
+      ]
+    },
+    {
+      "id": "vastus_medialis_right",
+      "fmaId": "FMA38932",
+      "en": "Vastus medialis (Right)",
+      "fa": "پهن داخلی ران (چهارسر) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_right"
+      ],
+      "center": [
+        -0.071,
+        0.5793,
+        0.0154
+      ]
+    },
+    {
+      "id": "vastus_intermedius_left",
+      "fmaId": "FMA38935",
+      "en": "Vastus intermedius (Left)",
+      "fa": "پهن میانی ران (چهارسر) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_left"
+      ],
+      "center": [
+        0.1044,
+        0.5885,
+        0.0125
+      ]
+    },
+    {
+      "id": "vastus_intermedius_right",
+      "fmaId": "FMA38934",
+      "en": "Vastus intermedius (Right)",
+      "fa": "پهن میانی ران (چهارسر) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_right"
+      ],
+      "center": [
+        -0.1044,
+        0.5885,
+        0.0125
+      ]
+    },
+    {
+      "id": "sartorius_left",
+      "fmaId": "FMA22355",
+      "en": "Sartorius (Left)",
+      "fa": "خیاطه (سارتوریوس) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_left"
+      ],
+      "center": [
+        0.064,
+        0.6423,
+        0.019
+      ]
+    },
+    {
+      "id": "sartorius_right",
+      "fmaId": "FMA22354",
+      "en": "Sartorius (Right)",
+      "fa": "خیاطه (سارتوریوس) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_right"
+      ],
+      "center": [
+        -0.064,
+        0.6423,
+        0.019
+      ]
+    },
+    {
+      "id": "gracilis_left",
+      "fmaId": "FMA43884",
+      "en": "Gracilis (Left)",
+      "fa": "نواری داخلی ران (گراسیلیس) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_left"
+      ],
+      "center": [
+        0.0262,
+        0.622,
+        -0.0054
+      ]
+    },
+    {
+      "id": "gracilis_right",
+      "fmaId": "FMA43883",
+      "en": "Gracilis (Right)",
+      "fa": "نواری داخلی ران (گراسیلیس) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "quad_right"
+      ],
+      "center": [
+        -0.0262,
+        0.622,
+        -0.0054
+      ]
+    },
+    {
+      "id": "pectineus_left",
+      "fmaId": "FMA22451",
+      "en": "Pectineus (Left)",
+      "fa": "شانه‌ای ران (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0572,
+        0.8096,
+        0.0319
+      ]
+    },
+    {
+      "id": "pectineus_right",
+      "fmaId": "FMA22450",
+      "en": "Pectineus (Right)",
+      "fa": "شانه‌ای ران (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0572,
+        0.8096,
+        0.0319
+      ]
+    },
+    {
+      "id": "adductor_longus_left",
+      "fmaId": "FMA22457",
+      "en": "Adductor longus (Left)",
+      "fa": "نزدیک‌کننده طویل ران (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0551,
+        0.7059,
+        0.022
+      ]
+    },
+    {
+      "id": "adductor_longus_right",
+      "fmaId": "FMA22456",
+      "en": "Adductor longus (Right)",
+      "fa": "نزدیک‌کننده طویل ران (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0551,
+        0.7059,
+        0.022
+      ]
+    },
+    {
+      "id": "adductor_brevis_magnus_left",
+      "fmaId": "FMA22454",
+      "en": "Adductor brevis & magnus (Left)",
+      "fa": "نزدیک‌کننده‌های کوتاه و بزرگ ران (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0655,
+        0.6802,
+        -0.0102
+      ]
+    },
+    {
+      "id": "adductor_brevis_magnus_right",
+      "fmaId": "FMA22452",
+      "en": "Adductor brevis & magnus (Right)",
+      "fa": "نزدیک‌کننده‌های کوتاه و بزرگ ران (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0655,
+        0.6802,
+        -0.0102
+      ]
+    },
+    {
+      "id": "biceps_femoris_long_left",
+      "fmaId": "FMA45889",
+      "en": "Biceps femoris — long head (Left)",
+      "fa": "دوسر رانی — سر بلند (همسترینگ) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_left"
+      ],
+      "center": [
+        0.0953,
+        0.6036,
+        -0.0484
+      ]
+    },
+    {
+      "id": "biceps_femoris_long_right",
+      "fmaId": "FMA45888",
+      "en": "Biceps femoris — long head (Right)",
+      "fa": "دوسر رانی — سر بلند (همسترینگ) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_right"
+      ],
+      "center": [
+        -0.0953,
+        0.6036,
+        -0.0484
+      ]
+    },
+    {
+      "id": "biceps_femoris_short_left",
+      "fmaId": "FMA45892",
+      "en": "Biceps femoris — short head (Left)",
+      "fa": "دوسر رانی — سر کوتاه (همسترینگ) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_left"
+      ],
+      "center": [
+        0.1072,
+        0.5217,
+        -0.0358
+      ]
+    },
+    {
+      "id": "biceps_femoris_short_right",
+      "fmaId": "FMA45891",
+      "en": "Biceps femoris — short head (Right)",
+      "fa": "دوسر رانی — سر کوتاه (همسترینگ) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_right"
+      ],
+      "center": [
+        -0.1072,
+        0.5217,
+        -0.0358
+      ]
+    },
+    {
+      "id": "semitendinosus_left",
+      "fmaId": "FMA22359",
+      "en": "Semitendinosus (Left)",
+      "fa": "نیم‌وتری (همسترینگ) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_left"
+      ],
+      "center": [
+        0.0501,
+        0.6038,
+        -0.0527
+      ]
+    },
+    {
+      "id": "semitendinosus_right",
+      "fmaId": "FMA22358",
+      "en": "Semitendinosus (Right)",
+      "fa": "نیم‌وتری (همسترینگ) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_right"
+      ],
+      "center": [
+        -0.0501,
+        0.6038,
+        -0.0527
+      ]
+    },
+    {
+      "id": "semimembranosus_left",
+      "fmaId": "FMA22449",
+      "en": "Semimembranosus (Left)",
+      "fa": "نیم‌غشایی (همسترینگ) (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_left"
+      ],
+      "center": [
+        0.0446,
+        0.5735,
+        -0.043
+      ]
+    },
+    {
+      "id": "semimembranosus_right",
+      "fmaId": "FMA22448",
+      "en": "Semimembranosus (Right)",
+      "fa": "نیم‌غشایی (همسترینگ) (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "thighs",
+      "regionFa": "ران",
+      "selectable": true,
+      "legacyIds": [
+        "hamstring_right"
+      ],
+      "center": [
+        -0.0446,
+        0.5735,
+        -0.043
+      ]
+    },
+    {
+      "id": "gastrocnemius_medial_left",
+      "fmaId": "FMA45958",
+      "en": "Gastrocnemius — medial head (Left)",
+      "fa": "دوقلوی ساق — سر داخلی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.0599,
+        0.364,
+        -0.0641
+      ]
+    },
+    {
+      "id": "gastrocnemius_medial_right",
+      "fmaId": "FMA45957",
+      "en": "Gastrocnemius — medial head (Right)",
+      "fa": "دوقلوی ساق — سر داخلی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.0599,
+        0.364,
+        -0.0641
+      ]
+    },
+    {
+      "id": "gastrocnemius_lateral_left",
+      "fmaId": "FMA45961",
+      "en": "Gastrocnemius — lateral head (Left)",
+      "fa": "دوقلوی ساق — سر خارجی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.1056,
+        0.3633,
+        -0.0741
+      ]
+    },
+    {
+      "id": "gastrocnemius_lateral_right",
+      "fmaId": "FMA45960",
+      "en": "Gastrocnemius — lateral head (Right)",
+      "fa": "دوقلوی ساق — سر خارجی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.1056,
+        0.3633,
+        -0.0741
+      ]
+    },
+    {
+      "id": "soleus_left",
+      "fmaId": "FMA22559",
+      "en": "Soleus (Left)",
+      "fa": "نعلی ساق (سولئوس) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.0865,
+        0.2736,
+        -0.0583
+      ]
+    },
+    {
+      "id": "soleus_right",
+      "fmaId": "FMA22558",
+      "en": "Soleus (Right)",
+      "fa": "نعلی ساق (سولئوس) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.0865,
+        0.2736,
+        -0.0583
+      ]
+    },
+    {
+      "id": "plantaris_popliteus_left",
+      "fmaId": "FMA22561",
+      "en": "Plantaris & Popliteus (Left)",
+      "fa": "کف‌پایی و رکبی (پشت زانو) (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.08,
+        0.3326,
+        -0.0592
+      ]
+    },
+    {
+      "id": "plantaris_popliteus_right",
+      "fmaId": "FMA22560",
+      "en": "Plantaris & Popliteus (Right)",
+      "fa": "کف‌پایی و رکبی (پشت زانو) (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.08,
+        0.3326,
+        -0.0592
+      ]
+    },
+    {
+      "id": "tibialis_anterior_left",
+      "fmaId": "FMA22545",
+      "en": "Tibialis anterior (Left)",
+      "fa": "درشت‌نی قدامی (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.0908,
+        0.2206,
+        -0.0093
+      ]
+    },
+    {
+      "id": "tibialis_anterior_right",
+      "fmaId": "FMA22544",
+      "en": "Tibialis anterior (Right)",
+      "fa": "درشت‌نی قدامی (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.0908,
+        0.2206,
+        -0.0093
+      ]
+    },
+    {
+      "id": "fibularis_longus_left",
+      "fmaId": "FMA22553",
+      "en": "Fibularis (peroneus) longus (Left)",
+      "fa": "نازک‌نی طویل (چپ)",
+      "layer": "A",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.1132,
+        0.218,
+        -0.0407
+      ]
+    },
+    {
+      "id": "fibularis_longus_right",
+      "fmaId": "FMA22552",
+      "en": "Fibularis (peroneus) longus (Right)",
+      "fa": "نازک‌نی طویل (راست)",
+      "layer": "A",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.1132,
+        0.218,
+        -0.0407
+      ]
+    },
+    {
+      "id": "fibularis_brevis_left",
+      "fmaId": "FMA22555",
+      "en": "Fibularis brevis & tertius (Left)",
+      "fa": "نازک‌نی کوتاه و ثالث (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.1046,
+        0.1201,
+        -0.0442
+      ]
+    },
+    {
+      "id": "fibularis_brevis_right",
+      "fmaId": "FMA22554",
+      "en": "Fibularis brevis & tertius (Right)",
+      "fa": "نازک‌نی کوتاه و ثالث (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.1046,
+        0.1201,
+        -0.0442
+      ]
+    },
+    {
+      "id": "deep_anterior_leg_left",
+      "fmaId": "FMA22549",
+      "en": "Extensor digitorum & hallucis longus (Left)",
+      "fa": "بازکننده‌های پنجه و شست پا (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.1014,
+        0.2129,
+        -0.0235
+      ]
+    },
+    {
+      "id": "deep_anterior_leg_right",
+      "fmaId": "FMA22548",
+      "en": "Extensor digitorum & hallucis longus (Right)",
+      "fa": "بازکننده‌های پنجه و شست پا (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.1014,
+        0.2129,
+        -0.0235
+      ]
+    },
+    {
+      "id": "deep_posterior_leg_left",
+      "fmaId": "FMA65019",
+      "en": "Tibialis posterior & deep toe flexors (Left)",
+      "fa": "درشت‌نی خلفی و خم‌کننده‌های عمقی پنجه (چپ)",
+      "layer": "B",
+      "side": "left",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0816,
+        0.1251,
+        -0.0189
+      ]
+    },
+    {
+      "id": "deep_posterior_leg_right",
+      "fmaId": "FMA65018",
+      "en": "Tibialis posterior & deep toe flexors (Right)",
+      "fa": "درشت‌نی خلفی و خم‌کننده‌های عمقی پنجه (راست)",
+      "layer": "B",
+      "side": "right",
+      "region": "calves_shins",
+      "regionFa": "ساق پا",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0816,
+        0.1251,
+        -0.0189
+      ]
+    },
+    {
+      "id": "calcaneal_tendon_left",
+      "fmaId": "FMA264844",
+      "en": "Calcaneal (Achilles) tendon (Left)",
+      "fa": "تاندون آشیل (پاشنه) (چپ)",
+      "layer": "C",
+      "side": "left",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [
+        "calf_left"
+      ],
+      "center": [
+        0.0777,
+        0.1537,
+        -0.0764
+      ]
+    },
+    {
+      "id": "calcaneal_tendon_right",
+      "fmaId": "FMA258847",
+      "en": "Calcaneal (Achilles) tendon (Right)",
+      "fa": "تاندون آشیل (پاشنه) (راست)",
+      "layer": "C",
+      "side": "right",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [
+        "calf_right"
+      ],
+      "center": [
+        -0.0777,
+        0.154,
+        -0.0764
+      ]
+    },
+    {
+      "id": "iliotibial_tract_left",
+      "fmaId": "FMA58777",
+      "en": "Iliotibial tract (IT band) (Left)",
+      "fa": "نوار ایلیوتیبیال (IT Band) (چپ)",
+      "layer": "C",
+      "side": "left",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.1382,
+        0.7448,
+        -0.0115
+      ]
+    },
+    {
+      "id": "iliotibial_tract_right",
+      "fmaId": "FMA58776",
+      "en": "Iliotibial tract (IT band) (Right)",
+      "fa": "نوار ایلیوتیبیال (IT Band) (راست)",
+      "layer": "C",
+      "side": "right",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.1382,
+        0.7448,
+        -0.0115
+      ]
+    },
+    {
+      "id": "thoracolumbar_fascia_left",
+      "fmaId": "",
+      "en": "Thoracolumbar fascia (Left)",
+      "fa": "نیام سینه‌ای‌کمری (چپ)",
+      "layer": "C",
+      "side": "left",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        0.0516,
+        1.0321,
+        -0.0646
+      ]
+    },
+    {
+      "id": "thoracolumbar_fascia_right",
+      "fmaId": "",
+      "en": "Thoracolumbar fascia (Right)",
+      "fa": "نیام سینه‌ای‌کمری (راست)",
+      "layer": "C",
+      "side": "right",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [
+        "lower_back"
+      ],
+      "center": [
+        -0.0507,
+        1.0311,
+        -0.0645
+      ]
+    },
+    {
+      "id": "diaphragm",
+      "fmaId": "FMA13295",
+      "en": "Diaphragm",
+      "fa": "دیافراگم",
+      "layer": "B",
+      "side": "center",
+      "region": "core",
+      "regionFa": "شکم و پهلو",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0029,
+        1.1715,
+        0.0079
+      ]
+    },
+    {
+      "id": "linea_alba",
+      "fmaId": "FMA11336",
+      "en": "Linea alba",
+      "fa": "خط سفید شکم (لینئا آلبا)",
+      "layer": "C",
+      "side": "center",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [
+        "abs"
+      ],
+      "center": [
+        0.0009,
+        1.0669,
+        0.0905
+      ]
+    },
+    {
+      "id": "knee_cruciate_collateral_left",
+      "fmaId": "",
+      "en": "Knee cruciate & collateral ligaments (Left)",
+      "fa": "رباط‌های صلیبی و جانبی زانو (چپ)",
+      "layer": "C",
+      "side": "left",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.0764,
+        0.4297,
+        -0.0387
+      ]
+    },
+    {
+      "id": "knee_cruciate_collateral_right",
+      "fmaId": "",
+      "en": "Knee cruciate & collateral ligaments (Right)",
+      "fa": "رباط‌های صلیبی و جانبی زانو (راست)",
+      "layer": "C",
+      "side": "right",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.0763,
+        0.4297,
+        -0.0386
+      ]
+    },
+    {
+      "id": "shoulder_ligaments_left",
+      "fmaId": "",
+      "en": "Acromioclavicular & coracoclavicular ligaments (Left)",
+      "fa": "رباط‌های شانه و ترقوه (چپ)",
+      "layer": "C",
+      "side": "left",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        0.1468,
+        1.3994,
+        -0.0216
+      ]
+    },
+    {
+      "id": "shoulder_ligaments_right",
+      "fmaId": "",
+      "en": "Acromioclavicular & coracoclavicular ligaments (Right)",
+      "fa": "رباط‌های شانه و ترقوه (راست)",
+      "layer": "C",
+      "side": "right",
+      "region": "skeletal_tendon",
+      "regionFa": "اسکلت و تاندون",
+      "selectable": true,
+      "legacyIds": [],
+      "center": [
+        -0.1468,
+        1.3994,
+        -0.0216
+      ]
+    }
+  ],
+  "legacyMapping": {
+    "neck_traps": [
+      "sternocleidomastoid_left",
+      "sternocleidomastoid_right",
+      "splenius_capitis_left",
+      "splenius_capitis_right",
+      "scalenus_left",
+      "scalenus_right",
+      "infrahyoid_left",
+      "infrahyoid_right",
+      "trapezius_upper_left",
+      "trapezius_upper_right",
+      "levator_scapulae_left",
+      "levator_scapulae_right"
+    ],
+    "chest_left": [
+      "pectoralis_major_clavicular_left",
+      "pectoralis_major_sternocostal_left",
+      "pectoralis_major_abdominal_left",
+      "pectoralis_minor_left",
+      "subclavius_left",
+      "serratus_anterior_left"
+    ],
+    "chest_right": [
+      "pectoralis_major_clavicular_right",
+      "pectoralis_major_sternocostal_right",
+      "pectoralis_major_abdominal_right",
+      "pectoralis_minor_right",
+      "subclavius_right",
+      "serratus_anterior_right"
+    ],
+    "obliques_left": [
+      "serratus_anterior_left",
+      "external_oblique_left",
+      "internal_oblique_left"
+    ],
+    "obliques_right": [
+      "serratus_anterior_right",
+      "external_oblique_right",
+      "internal_oblique_right"
+    ],
+    "shoulder_left": [
+      "deltoid_anterior_left",
+      "deltoid_lateral_left",
+      "deltoid_posterior_left",
+      "supraspinatus_left",
+      "infraspinatus_left",
+      "teres_minor_left",
+      "subscapularis_left"
+    ],
+    "shoulder_right": [
+      "deltoid_anterior_right",
+      "deltoid_lateral_right",
+      "deltoid_posterior_right",
+      "supraspinatus_right",
+      "infraspinatus_right",
+      "teres_minor_right",
+      "subscapularis_right"
+    ],
+    "upper_back_lats": [
+      "teres_major_left",
+      "teres_major_right",
+      "trapezius_middle_left",
+      "trapezius_middle_right",
+      "trapezius_lower_left",
+      "trapezius_lower_right",
+      "latissimus_dorsi_left",
+      "latissimus_dorsi_right",
+      "rhomboid_major_left",
+      "rhomboid_major_right",
+      "rhomboid_minor_left",
+      "rhomboid_minor_right",
+      "serratus_posterior_left",
+      "serratus_posterior_right"
+    ],
+    "lower_back": [
+      "iliocostalis_left",
+      "iliocostalis_right",
+      "longissimus_left",
+      "longissimus_right",
+      "spinalis_left",
+      "spinalis_right",
+      "multifidus_left",
+      "multifidus_right",
+      "quadratus_lumborum_left",
+      "quadratus_lumborum_right",
+      "thoracolumbar_fascia_left",
+      "thoracolumbar_fascia_right"
+    ],
+    "biceps_left": [
+      "biceps_brachii_long_left",
+      "biceps_brachii_short_left",
+      "brachialis_left",
+      "coracobrachialis_left"
+    ],
+    "biceps_right": [
+      "biceps_brachii_long_right",
+      "biceps_brachii_short_right",
+      "brachialis_right",
+      "coracobrachialis_right"
+    ],
+    "triceps_left": [
+      "triceps_brachii_long_left",
+      "triceps_brachii_lateral_left",
+      "triceps_brachii_medial_left",
+      "anconeus_left"
+    ],
+    "triceps_right": [
+      "triceps_brachii_long_right",
+      "triceps_brachii_lateral_right",
+      "triceps_brachii_medial_right",
+      "anconeus_right"
+    ],
+    "forearm_left": [
+      "brachioradialis_left",
+      "flexor_carpi_radialis_left",
+      "flexor_carpi_ulnaris_left",
+      "palmaris_longus_left",
+      "pronator_teres_left",
+      "extensor_carpi_radialis_left",
+      "extensor_digitorum_left",
+      "flexor_digitorum_deep_left",
+      "extensor_forearm_deep_left"
+    ],
+    "forearm_right": [
+      "brachioradialis_right",
+      "flexor_carpi_radialis_right",
+      "flexor_carpi_ulnaris_right",
+      "palmaris_longus_right",
+      "pronator_teres_right",
+      "extensor_carpi_radialis_right",
+      "extensor_digitorum_right",
+      "flexor_digitorum_deep_right",
+      "extensor_forearm_deep_right"
+    ],
+    "abs": [
+      "rectus_abdominis_left",
+      "rectus_abdominis_right",
+      "transversus_abdominis_left",
+      "transversus_abdominis_right",
+      "linea_alba"
+    ],
+    "glutes": [
+      "gluteus_maximus_left",
+      "gluteus_maximus_right",
+      "gluteus_medius_left",
+      "gluteus_medius_right",
+      "gluteus_minimus_left",
+      "gluteus_minimus_right",
+      "tensor_fasciae_latae_left",
+      "tensor_fasciae_latae_right",
+      "piriformis_left",
+      "piriformis_right"
+    ],
+    "quad_left": [
+      "tensor_fasciae_latae_left",
+      "rectus_femoris_left",
+      "vastus_lateralis_left",
+      "vastus_medialis_left",
+      "vastus_intermedius_left",
+      "sartorius_left",
+      "gracilis_left"
+    ],
+    "quad_right": [
+      "tensor_fasciae_latae_right",
+      "rectus_femoris_right",
+      "vastus_lateralis_right",
+      "vastus_medialis_right",
+      "vastus_intermedius_right",
+      "sartorius_right",
+      "gracilis_right"
+    ],
+    "hamstring_left": [
+      "biceps_femoris_long_left",
+      "biceps_femoris_short_left",
+      "semitendinosus_left",
+      "semimembranosus_left"
+    ],
+    "hamstring_right": [
+      "biceps_femoris_long_right",
+      "biceps_femoris_short_right",
+      "semitendinosus_right",
+      "semimembranosus_right"
+    ],
+    "calf_left": [
+      "gastrocnemius_medial_left",
+      "gastrocnemius_lateral_left",
+      "soleus_left",
+      "plantaris_popliteus_left",
+      "tibialis_anterior_left",
+      "fibularis_longus_left",
+      "fibularis_brevis_left",
+      "calcaneal_tendon_left"
+    ],
+    "calf_right": [
+      "gastrocnemius_medial_right",
+      "gastrocnemius_lateral_right",
+      "soleus_right",
+      "plantaris_popliteus_right",
+      "tibialis_anterior_right",
+      "fibularis_longus_right",
+      "fibularis_brevis_right",
+      "calcaneal_tendon_right"
+    ]
+  },
+  "stats": {
+    "totalSelectable": 180,
+    "layerACount": 88,
+    "layerBCount": 81,
+    "layerCCount": 11,
+    "legacyMappedKeys": 23
+  }
+}

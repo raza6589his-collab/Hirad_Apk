@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../anatomy/catalog.dart';
 import '../models/athlete.dart';
 import '../data/athlete_repository.dart';
 import '../theme/app_theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/status_badge.dart';
+import '../widgets/reminder_dialog.dart';
+import '../widgets/jalali_date_picker_dialog.dart';
+import '../widgets/anatomy_360_viewer.dart';
+import '../widgets/body_info_top_banner.dart';
 import '../utils/validation.dart';
 import '../utils/jalali.dart';
 import 'registration_form_screen.dart';
@@ -23,6 +28,7 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
   final AthleteRepository _repository = AthleteRepository();
   Athlete? _athlete;
   bool _isLoading = true;
+  bool _showOnlyCurrentPeriodSessions = false;
 
   @override
   void initState() {
@@ -32,12 +38,9 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
 
   Future<void> _loadAthlete() async {
     final list = await _repository.getAthletes();
-    final found = list.firstWhere(
-      (a) => a.id == widget.athleteId,
-      orElse: () => list.first,
-    );
+    final index = list.indexWhere((a) => a.id == widget.athleteId);
     setState(() {
-      _athlete = found;
+      _athlete = index != -1 ? list[index] : null;
       _isLoading = false;
     });
   }
@@ -62,21 +65,49 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
 
   void _changePhoto() async {
     if (_athlete == null) return;
-    final updated = _athlete!.copyWith(
-      photoPath: _athlete!.photoPath == null
-          ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'
-          : null,
-      lastUpdated: DateTime.now(),
-    );
-    await _repository.updateAthlete(updated);
-    setState(() => _athlete = updated);
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('عکس پروفایل به‌روزرسانی شد'),
-          behavior: SnackBarBehavior.floating,
+    if (_athlete!.photoPath != null && _athlete!.photoPath!.isNotEmpty) {
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+            title: const Text('حذف عکس پروفایل', style: TextStyle(fontWeight: FontWeight.bold)),
+            content: const Text('آیا مایل به حذف عکس پروفایل این ورزشکار و استفاده از آواتار رنگی پیش‌فرض هستید؟'),
+            actions: [
+              TextButton(
+                child: const Text('انصراف'),
+                onPressed: () => Navigator.pop(ctx, false),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.debt,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('حذف عکس'),
+                onPressed: () => Navigator.pop(ctx, true),
+              ),
+            ],
+          ),
         ),
       );
+      if (confirm == true) {
+        final updated = _athlete!.copyWith(
+          photoPath: '',
+          lastUpdated: DateTime.now(),
+        );
+        await _repository.updateAthlete(updated);
+        setState(() => _athlete = updated);
+      }
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('برای تنظیم عکس، گزینه ویرایش پرونده را انتخاب نمایید'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
     }
   }
 
@@ -340,6 +371,254 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
     );
   }
 
+  void _showRenewMembershipDialog() {
+    final today = JalaliUtils.getTodayJalali();
+    final amountController = TextEditingController(
+      text: ValidationUtils.formatCurrencyToman(_athlete?.monthlyFee ?? 2000000, includeUnit: false),
+    );
+
+    showDialog(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+          title: Row(
+            children: const [
+              Icon(Icons.autorenew, color: AppColors.paid, size: 24),
+              SizedBox(width: 8),
+              Text('تمدید دوره عضویت ۳۰ روزه', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'تمدید دوره برای ${_athlete!.fullName} از امروز (${today.formattedPersian}) به مدت ۳۰ روز.',
+                style: const TextStyle(fontSize: 12),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: amountController,
+                keyboardType: TextInputType.number,
+                textDirection: TextDirection.ltr,
+                decoration: const InputDecoration(
+                  labelText: 'مبلغ دریافتی تمدید (تومان)',
+                  hintText: '۲,۰۰۰,۰۰۰',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              child: const Text('انصراف'),
+              onPressed: () => Navigator.pop(ctx),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.paid,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('ثبت و تمدید دوره'),
+              onPressed: () async {
+                final amount = ValidationUtils.parseNumberInput(amountController.text);
+                final record = amount > 0
+                    ? PaymentRecord(
+                        id: 'pay-${DateTime.now().millisecondsSinceEpoch}',
+                        date: today.formatted,
+                        amount: amount,
+                        type: 'payment',
+                        title: 'شهریه تمدید دوره ۳۰ روزه',
+                      )
+                    : null;
+
+                final updatedPayments = record != null
+                    ? [record, ..._athlete!.payments]
+                    : _athlete!.payments;
+
+                final updated = _athlete!.copyWith(
+                  lastRenewalDateJalali: today.formatted,
+                  tuitionPaid: _athlete!.tuitionPaid + amount,
+                  payments: updatedPayments,
+                  lastUpdated: DateTime.now(),
+                );
+
+                await _repository.updateAthlete(updated);
+                setState(() => _athlete = updated);
+                if (mounted) {
+                  Navigator.pop(ctx);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('دوره ۳۰ روزه ${_athlete!.fullName} با موفقیت تمدید شد ✅'),
+                      backgroundColor: AppColors.paid,
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMembershipPeriodCard(Athlete athlete, bool isDark) {
+    Color statusColor;
+    IconData statusIcon;
+    if (athlete.isExpired) {
+      statusColor = AppColors.debt;
+      statusIcon = Icons.error_outline;
+    } else if (athlete.isExpiringSoon) {
+      statusColor = Colors.orange;
+      statusIcon = Icons.hourglass_top;
+    } else {
+      statusColor = AppColors.paid;
+      statusIcon = Icons.verified;
+    }
+
+    final totalDays = athlete.membershipDurationDays > 0 ? athlete.membershipDurationDays : 30;
+    final remaining = athlete.daysRemaining;
+    final elapsed = (totalDays - remaining).clamp(0, totalDays);
+    final progress = elapsed / totalDays;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.lightCard,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: statusColor.withOpacity(0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(statusIcon, color: statusColor, size: 20),
+                  const SizedBox(width: 8),
+                  const Text(
+                    'وضعیت دوره و سررسید شهریه',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: statusColor.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  border: Border.all(color: statusColor.withOpacity(0.4)),
+                ),
+                child: Text(
+                  athlete.expiryStatusBadgeText,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: statusColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: progress,
+              backgroundColor: isDark ? Colors.grey[800] : Colors.grey[200],
+              valueColor: AlwaysStoppedAnimation<Color>(statusColor),
+              minHeight: 6,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'شروع دوره:',
+                    style: TextStyle(fontSize: 10, color: Colors.grey),
+                  ),
+                  Text(
+                    JalaliUtils.formatJalaliPretty(athlete.effectiveRenewalDateJalali),
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  const Text(
+                    'تاریخ سررسید / پایان:',
+                    style: TextStyle(fontSize: 10, color: Colors.grey),
+                  ),
+                  Text(
+                    JalaliUtils.formatJalaliPretty(athlete.expirationDateJalali),
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: athlete.isExpired ? AppColors.debt : null,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF25D366),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+                  ),
+                  icon: const Icon(Icons.mark_chat_unread, size: 16),
+                  label: const Text(
+                    'ارسال یادآوری شهریه',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (ctx) => ReminderDialog(athlete: athlete),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.paid,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+                  ),
+                  icon: const Icon(Icons.autorenew, size: 16),
+                  label: const Text(
+                    'تمدید دوره جدید',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                  onPressed: _showRenewMembershipDialog,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   void _deleteTransaction(String id) async {
     if (_athlete == null) return;
     final tx = _athlete!.payments.firstWhere((p) => p.id == id);
@@ -371,7 +650,10 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
     final timeStr =
         '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
 
-    final nextSession = _athlete!.attendances.length + 1;
+    final maxSession = _athlete!.attendances.isEmpty
+        ? 0
+        : _athlete!.attendances.map((a) => a.sessionNumber).reduce((a, b) => a > b ? a : b);
+    final nextSession = maxSession + 1;
     final record = AttendanceRecord(
       id: 'att-${DateTime.now().millisecondsSinceEpoch}',
       date: today.formatted,
@@ -402,6 +684,311 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
     if (_athlete == null) return;
     final updated = _athlete!.copyWith(
       attendances: _athlete!.attendances.where((a) => a.id != id).toList(),
+      lastUpdated: DateTime.now(),
+    );
+    await _repository.updateAthlete(updated);
+    setState(() => _athlete = updated);
+  }
+
+  void _showPickDateAttendanceDialog() async {
+    if (_athlete == null) return;
+    final today = JalaliUtils.getTodayJalali();
+    final pickedDate = await showDialog<String>(
+      context: context,
+      builder: (ctx) => JalaliDatePickerDialog(
+        initialDate: today.formatted,
+        title: 'انتخاب تاریخ حضور در باشگاه',
+        minYear: 1395,
+        maxYear: 1410,
+      ),
+    );
+
+    if (pickedDate == null || !mounted) return;
+
+    final now = DateTime.now();
+    final timeController = TextEditingController(
+      text: '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
+    );
+    final noteController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+          title: Row(
+            children: const [
+              Icon(Icons.calendar_month, color: AppColors.paid, size: 24),
+              SizedBox(width: 8),
+              Text('ثبت حضور در تاریخ مشخص', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.paid.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.event, color: AppColors.paid, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'تاریخ انتخابی: ${JalaliUtils.formatJalaliPretty(pickedDate)}',
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: timeController,
+                keyboardType: TextInputType.datetime,
+                textDirection: TextDirection.ltr,
+                decoration: const InputDecoration(
+                  labelText: 'ساعت حضور (HH:mm)',
+                  hintText: '18:30',
+                  prefixIcon: Icon(Icons.access_time, size: 18),
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: noteController,
+                decoration: const InputDecoration(
+                  labelText: 'یادداشت این جلسه (اختیاری)',
+                  hintText: 'مثلاً: جلسه جبرانی، تمرین پا...',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              child: const Text('انصراف'),
+              onPressed: () => Navigator.pop(ctx),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.paid,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('ثبت این جلسه'),
+              onPressed: () async {
+                final maxSession = _athlete!.attendances.isEmpty
+                    ? 0
+                    : _athlete!.attendances.map((a) => a.sessionNumber).reduce((a, b) => a > b ? a : b);
+                final nextSession = maxSession + 1;
+                final record = AttendanceRecord(
+                  id: 'att-${DateTime.now().millisecondsSinceEpoch}',
+                  date: pickedDate,
+                  time: timeController.text.trim().isNotEmpty ? timeController.text.trim() : '18:00',
+                  sessionNumber: nextSession,
+                  note: noteController.text.trim().isNotEmpty ? noteController.text.trim() : null,
+                );
+
+                final updated = _athlete!.copyWith(
+                  attendances: [record, ..._athlete!.attendances],
+                  lastUpdated: DateTime.now(),
+                );
+
+                await _repository.updateAthlete(updated);
+                setState(() => _athlete = updated);
+                if (mounted) {
+                  Navigator.pop(ctx);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('جلسه شماره $nextSession برای تاریخ ${JalaliUtils.formatJalaliPretty(pickedDate)} ثبت شد ✅'),
+                      backgroundColor: AppColors.paid,
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showFeeModelConfigDialog() {
+    if (_athlete == null) return;
+    String selectedModel = _athlete!.feeModel;
+    final perSessionController = TextEditingController(
+      text: ValidationUtils.formatCurrencyToman(_athlete!.perSessionRate, includeUnit: false),
+    );
+    final packageLimitController = TextEditingController(
+      text: _athlete!.sessionPackageLimit.toString(),
+    );
+    final monthlyFeeController = TextEditingController(
+      text: ValidationUtils.formatCurrencyToman(_athlete!.monthlyFee, includeUnit: false),
+    );
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+            title: Row(
+              children: const [
+                Icon(Icons.tune, color: AppColors.brand500, size: 24),
+                SizedBox(width: 8),
+                Text('تنظیم شیوه محاسبه شهریه', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              ],
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('نحوه محاسبه شهریه این ورزشکار:', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+                  RadioListTile<String>(
+                    value: 'package_12',
+                    groupValue: selectedModel,
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    activeColor: AppColors.brand500,
+                    title: const Text('بسته‌ای (پیش‌فرض ۱۲ جلسه‌ای)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                    subtitle: const Text('شهریه ثابت برای تعداد مشخصی جلسه', style: TextStyle(fontSize: 11)),
+                    onChanged: (val) => setDialogState(() => selectedModel = val ?? 'package_12'),
+                  ),
+                  RadioListTile<String>(
+                    value: 'per_session',
+                    groupValue: selectedModel,
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    activeColor: AppColors.paid,
+                    title: const Text('جلسه‌ای متغیر (Pay-per-session)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                    subtitle: const Text('محاسبه زنده: تعداد جلسات حضور × نرخ هر جلسه', style: TextStyle(fontSize: 11)),
+                    onChanged: (val) => setDialogState(() => selectedModel = val ?? 'per_session'),
+                  ),
+                  RadioListTile<String>(
+                    value: 'monthly',
+                    groupValue: selectedModel,
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    activeColor: Colors.blue,
+                    title: const Text('ماهانه تقویمی (۳۰ روزه)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                    subtitle: const Text('شهریه ثابت ماهانه مستقل از تعداد جلسات', style: TextStyle(fontSize: 11)),
+                    onChanged: (val) => setDialogState(() => selectedModel = val ?? 'monthly'),
+                  ),
+                  const Divider(height: 16),
+                  if (selectedModel == 'per_session')
+                    TextField(
+                      controller: perSessionController,
+                      keyboardType: TextInputType.number,
+                      textDirection: TextDirection.ltr,
+                      decoration: const InputDecoration(
+                        labelText: 'هزینه هر جلسه حضور (تومان) *',
+                        hintText: '۱۵۰,۰۰۰',
+                        border: OutlineInputBorder(),
+                      ),
+                    )
+                  else if (selectedModel == 'package_12') ...[
+                    TextField(
+                      controller: packageLimitController,
+                      keyboardType: TextInputType.number,
+                      textDirection: TextDirection.ltr,
+                      decoration: const InputDecoration(
+                        labelText: 'سقف تعداد جلسات بسته *',
+                        hintText: '۱۲',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: monthlyFeeController,
+                      keyboardType: TextInputType.number,
+                      textDirection: TextDirection.ltr,
+                      decoration: const InputDecoration(
+                        labelText: 'شهریه کل بسته (تومان) *',
+                        hintText: '۲,۰۰۰,۰۰۰',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ] else ...[
+                    TextField(
+                      controller: monthlyFeeController,
+                      keyboardType: TextInputType.number,
+                      textDirection: TextDirection.ltr,
+                      decoration: const InputDecoration(
+                        labelText: 'شهریه ماهانه ۳۰ روزه (تومان) *',
+                        hintText: '۲,۰۰۰,۰۰۰',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                child: const Text('انصراف'),
+                onPressed: () => Navigator.pop(ctx),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.brand500,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('ذخیره تغییرات'),
+                onPressed: () async {
+                  final pRate = ValidationUtils.parseNumberInput(perSessionController.text);
+                  final pLimit = int.tryParse(ValidationUtils.toEnglishDigits(packageLimitController.text)) ?? 12;
+                  final mFee = ValidationUtils.parseNumberInput(monthlyFeeController.text);
+
+                  final updated = _athlete!.copyWith(
+                    feeModel: selectedModel,
+                    perSessionRate: pRate > 0 ? pRate : _athlete!.perSessionRate,
+                    sessionPackageLimit: pLimit > 0 ? pLimit : _athlete!.sessionPackageLimit,
+                    monthlyFee: mFee > 0 ? mFee : _athlete!.monthlyFee,
+                    lastUpdated: DateTime.now(),
+                  );
+
+                  await _repository.updateAthlete(updated);
+                  setState(() => _athlete = updated);
+                  if (mounted) {
+                    Navigator.pop(ctx);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('تنظیمات شیوه محاسبه شهریه ذخیره شد ✅'),
+                        backgroundColor: AppColors.paid,
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  }
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _updateBodyAssessment({
+    String? bodyType,
+    bool clearBodyType = false,
+    Map<String, String>? muscleAssessments,
+    BodyProfileConfig? bodyProfile,
+  }) async {
+    if (_athlete == null) return;
+    final updated = _athlete!.copyWith(
+      bodyType: bodyType,
+      clearBodyType: clearBodyType,
+      muscleAssessments: muscleAssessments,
+      bodyProfile: bodyProfile,
       lastUpdated: DateTime.now(),
     );
     await _repository.updateAthlete(updated);
@@ -456,8 +1043,16 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Avatar with camera icon
+              // Faint-by-default Body Summary Banner (tapping makes it crisp & clear)
+              BodyInfoTopBanner(
+                bodyType: athlete.bodyType,
+                muscleAssessments: athlete.muscleAssessments,
+                bodyNote: athlete.bodyAssessmentNote,
+              ),
+
+              // Avatar with camera icon & solid red payment alert dot
               Stack(
+                clipBehavior: Clip.none,
                 children: [
                   AthleteAvatar(
                     firstName: athlete.firstName,
@@ -466,6 +1061,32 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
                     size: AvatarSize.xl,
                     heroTag: 'avatar-${athlete.id}',
                   ),
+                  if (athlete.needsTuitionPayment)
+                    Positioned(
+                      top: 2,
+                      left: 2,
+                      child: Tooltip(
+                        message: 'نیاز به پرداخت یا تمدید شهریه',
+                        child: Container(
+                          width: 18,
+                          height: 18,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEF4444),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: isDark ? AppColors.darkBg : Colors.white,
+                              width: 2.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFEF4444).withOpacity(0.5),
+                                blurRadius: 6,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   Positioned(
                     bottom: 0,
                     right: 0,
@@ -490,20 +1111,48 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Full Name
+              // Full Name + Solid Red Payment Dot beside profile name
               Hero(
                 tag: 'name-${athlete.id}',
                 child: Material(
                   color: Colors.transparent,
-                  child: Text(
-                    athlete.fullName,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          athlete.fullName,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                      if (athlete.needsTuitionPayment) ...[
+                        const SizedBox(width: 8),
+                        Tooltip(
+                          message: 'نیاز به پرداخت یا تمدید شهریه',
+                          child: Container(
+                            width: 13,
+                            height: 13,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEF4444),
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color(0xFFEF4444).withOpacity(0.45),
+                                  blurRadius: 5,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ),
               const SizedBox(height: 8),
 
-              // Badges: Age, Category, Debt Status
+              // Badges: Age, Category, Body Type, Debt Status
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 6,
@@ -522,6 +1171,23 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
                       ),
                     ),
                   TrainingCategoryBadge(category: athlete.trainingCategory),
+                  if (athlete.bodyType != null && athlete.bodyType!.isNotEmpty)
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.brand500.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(AppRadius.full),
+                        border: Border.all(color: AppColors.brand500.withOpacity(0.35)),
+                      ),
+                      child: Text(
+                        'تیپ: ${athlete.bodyTypeTitle}',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.brand600,
+                        ),
+                      ),
+                    ),
                   PaymentStatusBadge(
                     hasDebt: athlete.hasDebt,
                     tuitionUnpaid: athlete.tuitionUnpaid,
@@ -572,12 +1238,88 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
                       icon: const Icon(Icons.chat_bubble_outline, size: 18),
                       label: const Text('واتساپ', style: TextStyle(fontWeight: FontWeight.bold)),
                       onPressed: () {
-                        final clean = athlete.mobileNumber.replaceFirst(RegExp(r'^0'), '');
-                        _launchUrlScheme('https://wa.me/98$clean');
+                        final clean = ValidationUtils.cleanMobileForWhatsApp(athlete.mobileNumber);
+                        _launchUrlScheme('https://wa.me/$clean');
                       },
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 16),
+
+              // Section 0: Membership Period & Expiry Card
+              _buildMembershipPeriodCard(athlete, isDark),
+              const SizedBox(height: 14),
+
+              // Section 0.5: Interactive 360-Degree Anatomy & Body Type Card
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: const [
+                            Icon(Icons.accessibility_new, color: AppColors.brand500, size: 20),
+                            SizedBox(width: 8),
+                            Text(
+                              'آناتومی ۳۶۰ درجه و وضعیت عضلانی',
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                            ),
+                          ],
+                        ),
+                        if (athlete.bodyType != null && athlete.bodyType!.isNotEmpty)
+                          Text(
+                            athlete.bodyTypeTitle,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.brand500,
+                            ),
+                          ),
+                      ],
+                    ),
+                    const Divider(height: 18),
+                    Anatomy360Viewer(
+                      bodyType: athlete.bodyType,
+                      muscleAssessments: athlete.muscleAssessments,
+                      bodyProfile: athlete.bodyProfile,
+                      onBodyTypeChanged: (val) => _updateBodyAssessment(
+                        bodyType: val,
+                        clearBodyType: val == null,
+                      ),
+                      onMusclesChanged: (map) => _updateBodyAssessment(
+                        muscleAssessments: map,
+                      ),
+                      onBodyProfileChanged: (prof) => _updateBodyAssessment(
+                        bodyProfile: prof,
+                      ),
+                    ),
+                    if (athlete.bodyAssessmentNote != null &&
+                        athlete.bodyAssessmentNote!.trim().isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: isDark ? AppColors.darkSubtle : Colors.grey[100],
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                        ),
+                        child: Text(
+                          'توضیحات بدنی: ${athlete.bodyAssessmentNote}',
+                          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
               const SizedBox(height: 18),
 
@@ -811,7 +1553,7 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
               ),
               const SizedBox(height: 14),
 
-              // Section 2: Attendance Sessions Card
+              // Section 2: Attendance Sessions & Tuition Calculator Card
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -832,90 +1574,245 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
                             Text('سوابق و جلسات حضور', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
                           ],
                         ),
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.paid,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                            visualDensity: VisualDensity.compact,
-                          ),
-                          icon: const Icon(Icons.check, size: 14),
-                          label: const Text('ثبت ورود امروز', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
-                          onPressed: _addTodayAttendance,
+                        Row(
+                          children: [
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                                visualDensity: VisualDensity.compact,
+                              ),
+                              icon: const Icon(Icons.calendar_month, size: 14, color: AppColors.paid),
+                              label: const Text('انتخاب تاریخ', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                              onPressed: _showPickDateAttendanceDialog,
+                            ),
+                            const SizedBox(width: 6),
+                            ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.paid,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                visualDensity: VisualDensity.compact,
+                              ),
+                              icon: const Icon(Icons.check, size: 14),
+                              label: const Text('ثبت امروز', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                              onPressed: _addTodayAttendance,
+                            ),
+                          ],
                         ),
                       ],
                     ),
                     const Divider(height: 16),
 
+                    // Session & Tuition Calculation Summary Card
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.paid.withOpacity(0.08),
-                        borderRadius: BorderRadius.circular(8),
+                        color: isDark ? AppColors.darkSubtle : Colors.grey[100],
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        border: Border.all(color: AppColors.paid.withOpacity(0.3)),
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'تعداد کل جلسات: ${ValidationUtils.toPersianDigits(athlete.attendances.length)} جلسه',
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.paid),
-                          ),
-                          if (athlete.attendances.isNotEmpty)
-                            Text(
-                              'آخرین: ${athlete.attendances.first.date}',
-                              style: const TextStyle(fontSize: 11, color: Colors.grey),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-
-                    if (athlete.attendances.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8),
-                        child: Center(
-                          child: Text('هنوز هیچ جلسه‌ای ثبت نشده است', style: TextStyle(fontSize: 11, color: Colors.grey)),
-                        ),
-                      )
-                    else
-                      ListView.separated(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: athlete.attendances.length,
-                        separatorBuilder: (_, __) => const Divider(height: 6),
-                        itemBuilder: (ctx, i) {
-                          final a = athlete.attendances[i];
-                          return Row(
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Row(
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.paid.withOpacity(0.15),
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: Text(
-                                      'جلسه ${ValidationUtils.toPersianDigits(a.sessionNumber)}',
-                                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.paid),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
+                                  const Text('جلسات دوره جاری:', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                                  const SizedBox(height: 2),
                                   Text(
-                                    '${JalaliUtils.formatJalaliPretty(a.date)} (ساعت ${a.time})',
-                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                                    athlete.feeModel == 'package_12'
+                                        ? '${ValidationUtils.toPersianDigits(athlete.currentPeriodSessionsCount)} از ${ValidationUtils.toPersianDigits(athlete.sessionPackageLimit)} جلسه'
+                                        : '${ValidationUtils.toPersianDigits(athlete.currentPeriodSessionsCount)} جلسه حضور',
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w900,
+                                      color: AppColors.paid,
+                                    ),
                                   ),
                                 ],
                               ),
-                              IconButton(
-                                icon: const Icon(Icons.delete_outline, size: 16, color: Colors.grey),
-                                onPressed: () => _deleteAttendance(a.id),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  const Text('شهریه محاسبه‌شده:', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    ValidationUtils.formatCurrencyToman(athlete.calculatedTuitionDue),
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w900,
+                                      color: AppColors.brand600,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
-                          );
-                        },
+                          ),
+                          const Divider(height: 16),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  'مدل: ${athlete.feeModelTitle}',
+                                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              InkWell(
+                                onTap: _showFeeModelConfigDialog,
+                                borderRadius: BorderRadius.circular(4),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  child: Row(
+                                    children: const [
+                                      Icon(Icons.tune, size: 14, color: AppColors.brand500),
+                                      SizedBox(width: 4),
+                                      Text(
+                                        'تغییر شیوه محاسبه',
+                                        style: TextStyle(fontSize: 10, color: AppColors.brand500, fontWeight: FontWeight.bold),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Filter chips: Current Period vs All
+                    Row(
+                      children: [
+                        ChoiceChip(
+                          label: Text('دوره جاری (${ValidationUtils.toPersianDigits(athlete.currentPeriodSessionsCount)})'),
+                          selected: _showOnlyCurrentPeriodSessions,
+                          selectedColor: AppColors.paid.withOpacity(0.2),
+                          labelStyle: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: _showOnlyCurrentPeriodSessions ? AppColors.paid : null,
+                          ),
+                          onSelected: (v) => setState(() => _showOnlyCurrentPeriodSessions = true),
+                        ),
+                        const SizedBox(width: 8),
+                        ChoiceChip(
+                          label: Text('تمام سوابق (${ValidationUtils.toPersianDigits(athlete.attendances.length)})'),
+                          selected: !_showOnlyCurrentPeriodSessions,
+                          selectedColor: AppColors.brand500.withOpacity(0.2),
+                          labelStyle: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: !_showOnlyCurrentPeriodSessions ? AppColors.brand500 : null,
+                          ),
+                          onSelected: (v) => setState(() => _showOnlyCurrentPeriodSessions = false),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+
+                    Builder(
+                      builder: (ctx) {
+                        final displayList = _showOnlyCurrentPeriodSessions
+                            ? athlete.currentPeriodAttendances
+                            : athlete.attendances;
+
+                        if (displayList.isEmpty) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Center(
+                              child: Text(
+                                _showOnlyCurrentPeriodSessions
+                                    ? 'هنوز در دوره جاری جلسه‌ای ثبت نشده است'
+                                    : 'هنوز هیچ جلسه‌ای ثبت نشده است',
+                                style: const TextStyle(fontSize: 11, color: Colors.grey),
+                              ),
+                            ),
+                          );
+                        }
+
+                        return ListView.separated(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: displayList.length,
+                          separatorBuilder: (_, __) => const Divider(height: 6),
+                          itemBuilder: (ctx, i) {
+                            final a = displayList[i];
+                            final isCurrentCycle = a.date.compareTo(athlete.effectiveRenewalDateJalali) >= 0;
+
+                            return Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: isDark ? AppColors.darkSubtle.withOpacity(0.4) : Colors.grey[50],
+                                borderRadius: BorderRadius.circular(AppRadius.md),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.paid.withOpacity(0.15),
+                                          borderRadius: BorderRadius.circular(4),
+                                        ),
+                                        child: Text(
+                                          'جلسه ${ValidationUtils.toPersianDigits(a.sessionNumber)}',
+                                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.paid),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            '${JalaliUtils.formatJalaliPretty(a.date)} (ساعت ${a.time})',
+                                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                                          ),
+                                          if (a.note != null && a.note!.isNotEmpty)
+                                            Text(
+                                              'یادداشت: ${a.note}',
+                                              style: TextStyle(fontSize: 10, color: isDark ? Colors.grey[400] : Colors.grey[600]),
+                                            ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    children: [
+                                      if (isCurrentCycle)
+                                        Container(
+                                          margin: const EdgeInsets.only(left: 6),
+                                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.brand500.withOpacity(0.12),
+                                            borderRadius: BorderRadius.circular(3),
+                                          ),
+                                          child: const Text(
+                                            'دوره جاری',
+                                            style: TextStyle(fontSize: 9, color: AppColors.brand600, fontWeight: FontWeight.bold),
+                                          ),
+                                        ),
+                                      IconButton(
+                                        icon: const Icon(Icons.delete_outline, size: 16, color: Colors.grey),
+                                        tooltip: 'حذف این جلسه',
+                                        onPressed: () => _deleteAttendance(a.id),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),

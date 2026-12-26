@@ -12,6 +12,7 @@ class AthleteAvatar extends StatelessWidget {
   final String? heroTag;
   final bool? hasDebt;
   final bool showStatusBadge;
+  final bool needsPaymentAlert;
   final VoidCallback? onTap;
 
   const AthleteAvatar({
@@ -23,6 +24,7 @@ class AthleteAvatar extends StatelessWidget {
     this.heroTag,
     this.hasDebt,
     this.showStatusBadge = false,
+    this.needsPaymentAlert = false,
     this.onTap,
   });
 
@@ -115,11 +117,13 @@ class AthleteAvatar extends StatelessWidget {
       );
     }
 
-    if (!showStatusBadge || hasDebt == null) {
+    if (!needsPaymentAlert && (!showStatusBadge || hasDebt == null)) {
       return GestureDetector(onTap: onTap, child: circleContent);
     }
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final showRedCircle = needsPaymentAlert || (hasDebt ?? false);
+    final effectiveBadgeSize = showRedCircle ? (badgeSize + 2.0) : badgeSize;
 
     return GestureDetector(
       onTap: onTap,
@@ -130,15 +134,18 @@ class AthleteAvatar extends StatelessWidget {
           Positioned(
             bottom: 0,
             right: 0,
-            child: Container(
-              width: badgeSize,
-              height: badgeSize,
-              decoration: BoxDecoration(
-                color: hasDebt! ? AppColors.debt : AppColors.paid,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: isDark ? AppColors.darkCard : Colors.white,
-                  width: 2.0,
+            child: Tooltip(
+              message: showRedCircle ? 'نیاز به پرداخت یا تمدید شهریه' : 'تسویه و فعال',
+              child: Container(
+                width: effectiveBadgeSize,
+                height: effectiveBadgeSize,
+                decoration: BoxDecoration(
+                  color: showRedCircle ? const Color(0xFFEF4444) : AppColors.paid,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: isDark ? AppColors.darkCard : Colors.white,
+                    width: 2.0,
+                  ),
                 ),
               ),
             ),

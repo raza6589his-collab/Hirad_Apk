@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
+import '../anatomy/catalog.dart';
 import '../models/athlete.dart';
 import '../theme/app_theme.dart';
 import '../widgets/jalali_date_picker_dialog.dart';
+import '../widgets/anatomy_360_viewer.dart';
+import '../widgets/body_info_top_banner.dart';
 import '../utils/validation.dart';
 import '../utils/jalali.dart';
 
@@ -27,10 +30,17 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
   late final TextEditingController _tuitionUnpaidController;
   late final TextEditingController _birthDateController;
   late final TextEditingController _notesController;
+  late final TextEditingController _perSessionRateController;
+  late final TextEditingController _sessionPackageLimitController;
+  late final TextEditingController _bodyNoteController;
 
   late String _birthDate;
   late String _registrationDate;
   late String _trainingCategory;
+  late String _feeModel;
+  String? _bodyType;
+  Map<String, String> _muscleAssessments = {};
+  BodyProfileConfig? _bodyProfile;
   String? _photoPath;
   bool _directBirthInput = false;
   bool _autoCalculateDebt = true;
@@ -68,6 +78,17 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
     _birthDateController = TextEditingController(text: _birthDate);
     _registrationDate = edit?.registrationDateJalali ?? today.formatted;
     _trainingCategory = edit?.trainingCategory ?? 'بدنسازی عمومی';
+    _feeModel = edit?.feeModel ?? 'package_12';
+    _sessionPackageLimitController = TextEditingController(
+      text: (edit?.sessionPackageLimit ?? 12).toString(),
+    );
+    _perSessionRateController = TextEditingController(
+      text: ValidationUtils.formatCurrencyToman(edit?.perSessionRate ?? 150000, includeUnit: false),
+    );
+    _bodyType = edit?.bodyType;
+    _muscleAssessments = Map<String, String>.from(edit?.muscleAssessments ?? {});
+    _bodyProfile = edit?.bodyProfile;
+    _bodyNoteController = TextEditingController(text: edit?.bodyAssessmentNote ?? '');
     _photoPath = edit?.photoPath;
     _notesController = TextEditingController(text: edit?.notes ?? '');
   }
@@ -83,6 +104,9 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
     _tuitionUnpaidController.dispose();
     _birthDateController.dispose();
     _notesController.dispose();
+    _sessionPackageLimitController.dispose();
+    _perSessionRateController.dispose();
+    _bodyNoteController.dispose();
     super.dispose();
   }
 
@@ -157,6 +181,9 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
         ? ValidationUtils.toEnglishDigits(_birthDateController.text.trim())
         : _birthDate;
 
+    final limit = int.tryParse(ValidationUtils.toEnglishDigits(_sessionPackageLimitController.text.trim())) ?? 12;
+    final perSession = ValidationUtils.parseNumberInput(_perSessionRateController.text);
+
     final athlete = Athlete(
       id: widget.editAthlete?.id ?? const Uuid().v4(),
       firstName: _firstNameController.text.trim(),
@@ -167,6 +194,9 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
       birthDateJalali: birth,
       registrationDateJalali: _registrationDate,
       trainingCategory: _trainingCategory,
+      feeModel: _feeModel,
+      perSessionRate: perSession > 0 ? perSession : 150000,
+      sessionPackageLimit: limit > 0 ? limit : 12,
       monthlyFee: mFee,
       tuitionPaid: paid,
       tuitionUnpaid: unpaid,
@@ -185,6 +215,13 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
       attendances: widget.editAthlete?.attendances ?? [],
       lastUpdated: DateTime.now(),
       notes: _notesController.text.trim().isNotEmpty ? _notesController.text.trim() : null,
+      membershipType: widget.editAthlete?.membershipType ?? 'monthly',
+      membershipDurationDays: widget.editAthlete?.membershipDurationDays ?? 30,
+      lastRenewalDateJalali: widget.editAthlete?.lastRenewalDateJalali,
+      bodyType: _bodyType,
+      muscleAssessments: Map<String, String>.from(_muscleAssessments),
+      bodyAssessmentNote: _bodyNoteController.text.trim().isNotEmpty ? _bodyNoteController.text.trim() : null,
+      bodyProfile: _bodyProfile,
     );
 
     if (mounted) {
@@ -264,16 +301,37 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      // Faint-by-default Body Summary Banner (tapping makes it crisp & clear)
+                      BodyInfoTopBanner(
+                        bodyType: _bodyType,
+                        muscleAssessments: _muscleAssessments,
+                        bodyNote: _bodyNoteController.text,
+                      ),
+
                       // Photo Upload Avatar
                       Center(
                         child: InkWell(
                           onTap: () {
-                            // Toggle sample photo or custom avatar
-                            setState(() {
-                              _photoPath = _photoPath == null
-                                  ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'
-                                  : null;
-                            });
+                            if (_photoPath != null) {
+                              setState(() {
+                                _photoPath = null;
+                              });
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('تصویر پروفایل حذف شد.'),
+                                  duration: Duration(seconds: 2),
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('در حال حاضر تصویر از طریق فرم وب یا در نسخه آینده قابل بارگذاری است.'),
+                                  duration: Duration(seconds: 2),
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                            }
                           },
                           borderRadius: BorderRadius.circular(50),
                           child: Container(
@@ -394,6 +452,11 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
                             prefixIcon: Icon(Icons.calendar_today, size: 18),
                             border: OutlineInputBorder(),
                           ),
+                          validator: (v) {
+                            if (!_directBirthInput) return null;
+                            final res = ValidationUtils.validateJalaliDate(v);
+                            return res.isValid ? null : res.error;
+                          },
                         )
                       else
                         InkWell(
@@ -409,6 +472,42 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
                             ),
                           ),
                         ),
+                      const SizedBox(height: 16),
+
+                      // Body Type & Interactive 360-Degree Anatomy Field inside Personal Info
+                      Row(
+                        children: const [
+                          Icon(Icons.accessibility_new, size: 16, color: AppColors.brand500),
+                          SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              'نوع تیپ بدنی و آناتومی ۳۶۰ درجه (کلیک روی عضلات)',
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Anatomy360Viewer(
+                        bodyType: _bodyType,
+                        muscleAssessments: _muscleAssessments,
+                        bodyProfile: _bodyProfile,
+                        onBodyTypeChanged: (val) => setState(() => _bodyType = val),
+                        onMusclesChanged: (map) => setState(() => _muscleAssessments = map),
+                        onBodyProfileChanged: (prof) => setState(() => _bodyProfile = prof),
+                      ),
+                      const SizedBox(height: 10),
+                      TextFormField(
+                        controller: _bodyNoteController,
+                        scrollPadding: const EdgeInsets.only(bottom: 120),
+                        decoration: const InputDecoration(
+                          labelText: 'توضیحات بدنی / قد و وزن (اختیاری)',
+                          hintText: 'مثلاً قد ۱۷۸، وزن ۷۵، آسیب قدیمی زانو...',
+                          prefixIcon: Icon(Icons.straighten, size: 18),
+                          border: OutlineInputBorder(),
+                        ),
+                        onChanged: (_) => setState(() {}),
+                      ),
                       const SizedBox(height: 20),
 
                       // Section 2: Contact & Identification
@@ -500,6 +599,92 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
                         ],
                       ),
                       const SizedBox(height: 8),
+
+                      // Fee Model Dropdown
+                      DropdownButtonFormField<String>(
+                        value: _feeModel,
+                        decoration: const InputDecoration(
+                          labelText: 'مدل محاسبه و پکیج شهریه',
+                          prefixIcon: Icon(Icons.style),
+                          border: OutlineInputBorder(),
+                        ),
+                        items: const [
+                          DropdownMenuItem(
+                            value: 'package_12',
+                            child: Text('پکیج ۱۲ جلسه‌ای (پیش‌فرض)'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'per_session',
+                            child: Text('جلسه‌ای / بر اساس تعداد حضور'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'monthly',
+                            child: Text('ماهانه عادی (نامحدود)'),
+                          ),
+                        ],
+                        onChanged: (val) {
+                          if (val != null) {
+                            setState(() => _feeModel = val);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: 12),
+
+                      if (_feeModel == 'package_12') ...[
+                        TextFormField(
+                          controller: _sessionPackageLimitController,
+                          keyboardType: TextInputType.number,
+                          textDirection: TextDirection.ltr,
+                          scrollPadding: const EdgeInsets.only(bottom: 140),
+                          decoration: const InputDecoration(
+                            labelText: 'تعداد جلسات مجاز در پکیج',
+                            hintText: '12',
+                            suffixText: 'جلسه',
+                            border: OutlineInputBorder(),
+                          ),
+                          onChanged: (val) {
+                            final en = ValidationUtils.toEnglishDigits(val);
+                            if (en != val) {
+                              _sessionPackageLimitController.value = TextEditingValue(
+                                text: en,
+                                selection: TextSelection.collapsed(offset: en.length),
+                              );
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+
+                      if (_feeModel == 'per_session') ...[
+                        TextFormField(
+                          controller: _perSessionRateController,
+                          keyboardType: TextInputType.number,
+                          textDirection: TextDirection.ltr,
+                          scrollPadding: const EdgeInsets.only(bottom: 140),
+                          decoration: const InputDecoration(
+                            labelText: 'تعرفه هر جلسه ورود (تومان)',
+                            hintText: '۱۵۰,۰۰۰',
+                            suffixText: 'تومان',
+                            border: OutlineInputBorder(),
+                          ),
+                          onChanged: (val) {
+                            final f = ValidationUtils.formatNumberInput(val);
+                            if (f != val) {
+                              _perSessionRateController.value = TextEditingValue(
+                                text: f,
+                                selection: TextSelection.collapsed(offset: f.length),
+                              );
+                            }
+                            setState(() {});
+                          },
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'معادل: ${ValidationUtils.formatCurrencyToman(ValidationUtils.parseNumberInput(_perSessionRateController.text))} به ازای هر ورود',
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.brand500),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
 
                       // Monthly Fee
                       TextFormField(
