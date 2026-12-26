@@ -382,7 +382,7 @@ class _AthleteListScreenState extends State<AthleteListScreen> {
                                   ),
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.event_available, size: 16, color: AppColors.primary),
+                                      const Icon(Icons.event_available, size: 16, color: AppColors.brand500),
                                       const SizedBox(width: 8),
                                       Text(
                                         'تاریخ: ${ValidationUtils.toPersianDigits(selectedDate)}',
@@ -391,10 +391,10 @@ class _AthleteListScreenState extends State<AthleteListScreen> {
                                       const Spacer(),
                                       const Text(
                                         'تغییر تاریخ',
-                                        style: TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.bold),
+                                        style: TextStyle(fontSize: 11, color: AppColors.brand500, fontWeight: FontWeight.bold),
                                       ),
                                       const SizedBox(width: 4),
-                                      const Icon(Icons.arrow_drop_down, size: 16, color: AppColors.primary),
+                                      const Icon(Icons.arrow_drop_down, size: 16, color: AppColors.brand500),
                                     ],
                                   ),
                                 ),
