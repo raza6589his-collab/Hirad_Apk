@@ -51,6 +51,11 @@ jobs:
         working-directory: ./hirad_flutter
         run: flutter pub get
 
+      - name: Patch Deprecated ProGuard Config in Pub Cache
+        run: |
+          find "${PUB_CACHE:-$HOME/.pub-cache}" -type f \( -name "build.gradle" -o -name "build.gradle.kts" \) \
+            -exec sed -i "s/proguard-android\.txt/proguard-android-optimize.txt/g" {} + || true
+
       - name: Run Unit Tests
         working-directory: ./hirad_flutter
         run: flutter test test/jalali_test.dart test/validation_test.dart test/anatomy_and_payment_test.dart
